@@ -19,3 +19,6 @@ playwright-report
 .env
 apps/**/.env*
 !apps/**/.env.example
+
+# prisma
+apps/**/generated/prisma
