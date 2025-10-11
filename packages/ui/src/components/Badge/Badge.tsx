@@ -33,6 +33,6 @@ const Badge = ({
 	return (
 		<Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />
 	);
-}
+};
 
 export default Badge;

@@ -1,3 +1,3 @@
-import Badge from '@ui/components/Badge/Badge'
+import Badge from "@ui/components/Badge/Badge";
 
-export { Badge }
+export { Badge };
