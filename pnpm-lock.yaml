@@ -29,6 +29,9 @@ importers:
 
   apps/client:
     dependencies:
+      '@senza/styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
       next:
         specifier: 15.5.4
         version: 15.5.4(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -60,6 +63,9 @@ importers:
 
   apps/landing:
     dependencies:
+      '@senza/styles':
+        specifier: workspace:*
+        version: link:../../packages/styles
       next:
         specifier: 15.5.4
         version: 15.5.4(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
