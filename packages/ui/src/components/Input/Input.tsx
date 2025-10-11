@@ -1,8 +1,7 @@
-import * as React from "react";
-
+import type { ComponentProps } from "react";
 import { cn } from "@ui/lib/utils";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+const Input = ({ className, type, ...props }: ComponentProps<"input">) => {
 	return (
 		<input
 			type={type}
@@ -16,6 +15,6 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 			{...props}
 		/>
 	);
-}
+};
 
-export { Input };
+export default Input;
