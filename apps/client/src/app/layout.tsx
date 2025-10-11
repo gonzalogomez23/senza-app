@@ -1,12 +1,84 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { APP } from "./seo.config";
 
-export const metadata: Metadata = { title: "Private Chef — Client" };
+export const metadata: Metadata = {
+	metadataBase: new URL(APP.url),
+	title: {
+		default: `${APP.name} - ${APP.slogan}`,
+		template: `%s - ${APP.name}`,
+	},
+	description: APP.slogan,
+	applicationName: APP.name,
+	alternates: {
+		canonical: "/",
+	},
+	openGraph: {
+		type: "website",
+		url: "/",
+		siteName: APP.name,
+		title: `${APP.name} - ${APP.slogan}`,
+		description: APP.slogan,
+		images: [{ url: "/og.png", width: 1200, height: 630, alt: APP.name, type: "image/png" }],
+	},
+	twitter: {
+		card: "summary_large_image",
+		site: APP.twitter,
+		creator: APP.twitter,
+	},
+	robots: { index: true, follow: true },
+	icons: {
+		icon: "/favicon.ico",
+		shortcut: "/favicon.ico",
+		apple: "/apple-touch-icon.png",
+	},
+};
+
+const isProd = process.env.NODE_ENV === "production";
+if (!isProd) {
+	metadata.robots = { index: false, follow: false };
+}
+
+export function organizationLd() {
+	return {
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		name: "Private Chef",
+		url: process.env.NEXT_PUBLIC_APP_URL!,
+		logo: `${process.env.NEXT_PUBLIC_APP_URL}/logo.png`,
+		sameAs: ["https://twitter.com/your_handle", "https://www.linkedin.com/company/your_company"],
+	};
+}
+
+export function websiteLd() {
+	return {
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		name: "Private Chef",
+		url: process.env.NEXT_PUBLIC_APP_URL!,
+		potentialAction: {
+			"@type": "SearchAction",
+			target: `${process.env.NEXT_PUBLIC_APP_URL}/search?q={search_term_string}`,
+			"query-input": "required name=search_term_string",
+		},
+	};
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html lang="en" suppressHydrationWarning>
+			<head>
+				<title>{APP.name}</title>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd()) }}
+				/>
+				<script
+					type="application/ld+json"
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd()) }}
+				/>
+			</head>
 			<body className="min-h-screen">{children}</body>
 		</html>
 	);
