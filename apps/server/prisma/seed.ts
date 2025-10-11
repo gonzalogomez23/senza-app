@@ -1,4 +1,4 @@
-import { PrismaClient, UserRole, BookingStatus } from "./generated/prisma/client";
+import { PrismaClient, UserRole, BookingStatus } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
