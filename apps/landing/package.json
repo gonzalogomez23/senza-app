@@ -9,17 +9,18 @@
 		"lint": "biome lint ."
 	},
 	"dependencies": {
-		"react": "19.1.0",
-		"react-dom": "19.1.0",
+		"@senza/styles": "workspace:*",
+		"@senza/ui": "workspace:*",
 		"next": "15.5.4",
-		"@senza/styles": "workspace:*"
+		"react": "19.1.0",
+		"react-dom": "19.1.0"
 	},
 	"devDependencies": {
-		"typescript": "5.9.3",
+		"@tailwindcss/postcss": "4.1.14",
 		"@types/node": "20.19.20",
 		"@types/react": "19.2.2",
 		"@types/react-dom": "19.2.1",
-		"@tailwindcss/postcss": "4.1.14",
-		"tailwindcss": "4.1.14"
+		"tailwindcss": "4.1.14",
+		"typescript": "5.9.3"
 	}
 }
