@@ -10,3 +10,6 @@ coverage
 **/.vercel
 **/.railway
 .idea
+
+*storybook.log
+storybook-static

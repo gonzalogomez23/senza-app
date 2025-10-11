@@ -1,0 +1,3 @@
+@import "@senza/styles/globals.css";
+
+@source "./src/**/*.{js,ts,jsx,tsx}";
