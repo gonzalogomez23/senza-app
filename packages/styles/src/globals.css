@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "./reset.css";
+@import "./themes.css";
+@import "./utilities.css";
+
+@plugin "tailwindcss-animate";
+
+body {
+	@apply bg-background text-foreground antialiased;
+}

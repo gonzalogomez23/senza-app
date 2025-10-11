@@ -1,0 +1,22 @@
+{
+	"name": "@senza/styles",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"files": [
+		"src"
+	],
+	"exports": {
+		".": "./src/globals.css",
+		"./globals.css": "./src/globals.css",
+		"./themes.css": "./src/themes.css",
+		"./reset.css": "./src/reset.css",
+		"./utilities.css": "./src/utilities.css"
+	},
+	"peerDependencies": {
+		"tailwindcss": "4.1.14"
+	},
+	"dependencies": {
+		"tailwindcss-animate": "1.0.7"
+	}
+}
