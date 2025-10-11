@@ -1,9 +1,9 @@
 "use client";
 
 import { Indicator, Root } from "@radix-ui/react-checkbox";
+import { cn } from "@ui/lib/utils";
 import { CheckIcon } from "lucide-react";
 import type { ComponentProps } from "react";
-import { cn } from "@ui/lib/utils";
 
 const Checkbox = ({ className, ...props }: ComponentProps<typeof Root>) => {
 	return (

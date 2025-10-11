@@ -1,8 +1,8 @@
-import { Portal, Content, Viewport } from "@radix-ui/react-select";
-import type { ComponentProps } from "react";
-import { cn } from "@ui/lib/utils";
-import SelectScrollUpButton from "@ui/components/Select/SelectScrollUpButton";
+import { Content, Portal, Viewport } from "@radix-ui/react-select";
 import SelectScrollDownButton from "@ui/components/Select/SelectScrollDownButton";
+import SelectScrollUpButton from "@ui/components/Select/SelectScrollUpButton";
+import { cn } from "@ui/lib/utils";
+import type { ComponentProps } from "react";
 
 const SelectContent = ({
 	className,

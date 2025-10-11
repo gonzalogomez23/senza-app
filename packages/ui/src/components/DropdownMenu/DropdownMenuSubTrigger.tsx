@@ -1,7 +1,7 @@
 import { SubTrigger } from "@radix-ui/react-dropdown-menu";
-import type { ComponentProps } from "react";
-import { ChevronRightIcon } from "lucide-react";
 import { cn } from "@ui/lib/utils";
+import { ChevronRightIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 const DropdownMenuSubTrigger = ({
 	className,

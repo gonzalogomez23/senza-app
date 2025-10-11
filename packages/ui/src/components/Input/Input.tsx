@@ -1,5 +1,5 @@
-import type { ComponentProps } from "react";
 import { cn } from "@ui/lib/utils";
+import type { ComponentProps } from "react";
 
 const Input = ({ className, type, ...props }: ComponentProps<"input">) => {
 	return (

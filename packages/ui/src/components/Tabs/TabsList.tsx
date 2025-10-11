@@ -1,6 +1,6 @@
 import { List } from "@radix-ui/react-tabs";
-import type { ComponentProps } from "react";
 import { cn } from "@ui/lib/utils";
+import type { ComponentProps } from "react";
 
 const TabsList = ({ className, ...props }: ComponentProps<typeof List>) => {
 	return (

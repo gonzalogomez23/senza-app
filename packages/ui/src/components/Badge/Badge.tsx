@@ -1,8 +1,8 @@
 import { Slot } from "@radix-ui/react-slot";
+import { badgeVariants } from "@ui/components/Badge/constants";
+import { cn } from "@ui/lib/utils";
 import type { VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import { cn } from "@ui/lib/utils";
-import { badgeVariants } from "@ui/components/Badge/constants";
 
 const Badge = ({
 	className,

@@ -1,4 +1,3 @@
-import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@ui/components/Card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/components/Tabs";
 

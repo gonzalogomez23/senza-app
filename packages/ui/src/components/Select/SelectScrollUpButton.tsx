@@ -1,7 +1,7 @@
 import { ScrollUpButton } from "@radix-ui/react-select";
-import type { ComponentProps } from "react";
-import { ChevronUpIcon } from "lucide-react";
 import { cn } from "@ui/lib/utils";
+import { ChevronUpIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 const SelectScrollUpButton = ({ className, ...props }: ComponentProps<typeof ScrollUpButton>) => {
 	return (

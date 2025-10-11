@@ -1,7 +1,7 @@
-import { Trigger, Icon } from "@radix-ui/react-select";
-import type { ComponentProps } from "react";
-import { ChevronDownIcon } from "lucide-react";
+import { Icon, Trigger } from "@radix-ui/react-select";
 import { cn } from "@ui/lib/utils";
+import { ChevronDownIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 const SelectTrigger = ({
 	className,

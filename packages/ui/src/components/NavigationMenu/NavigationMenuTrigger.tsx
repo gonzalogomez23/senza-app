@@ -1,8 +1,8 @@
 import { Trigger } from "@radix-ui/react-navigation-menu";
-import type { ComponentProps } from "react";
-import { ChevronDownIcon } from "lucide-react";
-import { cn } from "@ui/lib/utils";
 import { navigationMenuTriggerStyle } from "@ui/components/NavigationMenu/constants";
+import { cn } from "@ui/lib/utils";
+import { ChevronDownIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 const NavigationMenuTrigger = ({
 	className,

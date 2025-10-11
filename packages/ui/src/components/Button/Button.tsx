@@ -1,8 +1,8 @@
 import { Slot } from "@radix-ui/react-slot";
-import { cva, type VariantProps } from "class-variance-authority";
-import type { ComponentProps } from "react";
-import { cn } from "@ui/lib/utils";
 import { buttonVariants } from "@ui/components/Button/constants";
+import { cn } from "@ui/lib/utils";
+import type { VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
 
 const Button = ({
 	className,

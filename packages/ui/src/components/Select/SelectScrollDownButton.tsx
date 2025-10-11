@@ -1,7 +1,7 @@
 import { ScrollDownButton } from "@radix-ui/react-select";
-import type { ComponentProps } from "react";
-import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@ui/lib/utils";
+import { ChevronDownIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 const SelectScrollDownButton = ({
 	className,

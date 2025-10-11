@@ -1,7 +1,7 @@
 import { CheckboxItem, ItemIndicator } from "@radix-ui/react-dropdown-menu";
-import type { ComponentProps } from "react";
-import { CheckIcon } from "lucide-react";
 import { cn } from "@ui/lib/utils";
+import { CheckIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 const DropdownMenuCheckboxItem = ({
 	className,

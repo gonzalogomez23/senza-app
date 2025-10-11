@@ -1,6 +1,6 @@
 import { Link } from "@radix-ui/react-navigation-menu";
-import type { ComponentProps } from "react";
 import { cn } from "@ui/lib/utils";
+import type { ComponentProps } from "react";
 
 const NavigationMenuLink = ({ className, ...props }: ComponentProps<typeof Link>) => {
 	return (

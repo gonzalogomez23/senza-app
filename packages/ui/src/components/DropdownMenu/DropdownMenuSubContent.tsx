@@ -1,6 +1,6 @@
 import { SubContent } from "@radix-ui/react-dropdown-menu";
-import type { ComponentProps } from "react";
 import { cn } from "@ui/lib/utils";
+import type { ComponentProps } from "react";
 
 const DropdownMenuSubContent = ({ className, ...props }: ComponentProps<typeof SubContent>) => {
 	return (

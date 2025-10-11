@@ -1,10 +1,10 @@
 import { Content } from "@radix-ui/react-dialog";
-import { XIcon } from "lucide-react";
-import type { ComponentProps } from "react";
-import { cn } from "@ui/lib/utils";
 import DialogClose from "@ui/components/Dialog/DialogClose";
 import DialogOverlay from "@ui/components/Dialog/DialogOverlay";
 import DialogPortal from "@ui/components/Dialog/DialogPortal";
+import { cn } from "@ui/lib/utils";
+import { XIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 const DialogContent = ({
 	className,

@@ -1,6 +1,6 @@
 import { Overlay } from "@radix-ui/react-dialog";
-import type { ComponentProps } from "react";
 import { cn } from "@ui/lib/utils";
+import type { ComponentProps } from "react";
 
 const DialogOverlay = ({ className, ...props }: ComponentProps<typeof Overlay>) => {
 	return (

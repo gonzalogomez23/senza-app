@@ -1,6 +1,6 @@
 import { Viewport } from "@radix-ui/react-navigation-menu";
-import type { ComponentProps } from "react";
 import { cn } from "@ui/lib/utils";
+import type { ComponentProps } from "react";
 
 const NavigationMenuViewport = ({ className, ...props }: ComponentProps<typeof Viewport>) => {
 	return (

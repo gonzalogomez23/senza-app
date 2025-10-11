@@ -1,8 +1,8 @@
 "use client";
 
 import { Header, Trigger } from "@radix-ui/react-accordion";
-import { ChevronDownIcon } from "lucide-react";
 import { cn } from "@ui/lib/utils";
+import { ChevronDownIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 
 const AccordionTrigger = ({ className, children, ...props }: ComponentProps<typeof Trigger>) => {

@@ -1,7 +1,7 @@
-import { RadioItem, ItemIndicator } from "@radix-ui/react-dropdown-menu";
-import type { ComponentProps } from "react";
-import { CircleIcon } from "lucide-react";
+import { ItemIndicator, RadioItem } from "@radix-ui/react-dropdown-menu";
 import { cn } from "@ui/lib/utils";
+import { CircleIcon } from "lucide-react";
+import type { ComponentProps } from "react";
 
 const DropdownMenuRadioItem = ({
 	className,

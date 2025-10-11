@@ -1,7 +1,7 @@
 import { Content } from "@radix-ui/react-dropdown-menu";
 import DropdownMenuPortal from "@ui/components/DropdownMenu/DropdownMenuPortal";
-import type { ComponentProps } from "react";
 import { cn } from "@ui/lib/utils";
+import type { ComponentProps } from "react";
 
 const DropdownMenuContent = ({
 	className,
