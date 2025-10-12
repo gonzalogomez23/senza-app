@@ -8,74 +8,87 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserRole {
+enum Role {
   CLIENT
   PROFESSIONAL
   ADMIN
 }
 
-enum BookingStatus {
-  PENDING
-  CONFIRMED
-  BOOKED
-  COMPLETED
-  CANCELED
+enum ProfileStatus {
+  DRAFT
+  PUBLISHED
+  VERIFIED
 }
 
 model User {
-  id               String         @id @default(cuid())
-  email            String         @unique
-  name             String?
-  role             UserRole       @default(CLIENT)
-  passwordHash     String?
-  chefProfile      ChefProfile?
-  clientProfile    ClientProfile?
-  bookingsAsClient Booking[]      @relation("ClientBookings")
-  bookingsAsChef   Booking[]      @relation("ChefBookings")
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+  id                  String               @id @default(cuid())
+  supabaseUid         String               @unique
+  email               String               @unique
+  name                String?
+  role                Role                 @default(PROFESSIONAL)
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  professionalProfile ProfessionalProfile?
 }
 
-model ChefProfile {
-  id          String   @id @default(cuid())
-  userId      String   @unique
-  user        User     @relation(fields: [userId], references: [id])
-  bio         String?
-  cuisineTags String[] @default([])
-  baseCity    String?
-  hourlyRate  Int?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+model ProfessionalProfile {
+  id            String                @id @default(cuid())
+  userId        String                @unique
+  displayName   String?
+  bio           String?
+  photoUrl      String?
+  introVideoUrl String?
+  videoThumbUrl String?
+  status        ProfileStatus         @default(DRAFT)
+  publicSlug    String?               @unique
+  minPriceCents Int?
+  maxPriceCents Int?
+  cuisines      ProfessionalCuisine[]
+  menus         Menu[]
+  availability  Availability[]
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-model ClientProfile {
-  id        String   @id @default(cuid())
-  userId    String   @unique
-  user      User     @relation(fields: [userId], references: [id])
-  phone     String?
-  city      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+model Cuisine {
+  id            String                @id @default(cuid())
+  slug          String                @unique
+  label         String
+  professionals ProfessionalCuisine[]
 }
 
-model Booking {
-  id            String        @id @default(cuid())
-  status        BookingStatus @default(PENDING)
-  date          DateTime
-  location      String
-  guestCount    Int
-  notes         String?
-  clientId      String
-  client        User          @relation("ClientBookings", fields: [clientId], references: [id])
-  chefId        String
-  chef          User          @relation("ChefBookings", fields: [chefId], references: [id])
-  subtotalCents Int
-  feeCents      Int           @default(0)
-  totalCents    Int
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+model ProfessionalCuisine {
+  professionalProfileId String
+  cuisineId             String
+  professional          ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+  cuisine               Cuisine             @relation(fields: [cuisineId], references: [id], onDelete: Cascade)
 
-  @@index([clientId])
-  @@index([chefId])
-  @@index([status, date])
+  @@id([professionalProfileId, cuisineId])
+}
+
+model Menu {
+  id                    String              @id @default(cuid())
+  professionalProfileId String
+  title                 String
+  description           String
+  priceCents            Int
+  imageUrl              String?
+  isActive              Boolean             @default(true)
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  professional          ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+
+  @@index([professionalProfileId])
+}
+
+model Availability {
+  id                    String              @id @default(cuid())
+  professionalProfileId String
+  date                  DateTime
+  isAvailable           Boolean             @default(true)
+  notes                 String?
+  professional          ProfessionalProfile @relation(fields: [professionalProfileId], references: [id], onDelete: Cascade)
+
+  @@unique([professionalProfileId, date])
 }
