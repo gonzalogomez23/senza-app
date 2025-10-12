@@ -7,6 +7,7 @@ import { JwtPayload } from "../auth.types";
 @Injectable()
 export class JwksService {
 	private client: jwksClient.JwksClient;
+	private readonly jwtSecret: string;
 	private readonly issuer: string;
 	private readonly audience: string;
 
@@ -19,6 +20,7 @@ export class JwksService {
 			rateLimit: true,
 			jwksRequestsPerMinute: 5,
 		});
+		this.jwtSecret = this.cfg.get<string>("auth.jwtSecret")!;
 		this.issuer = this.cfg.get<string>("auth.issuer")!;
 		this.audience = this.cfg.get<string>("auth.audience")!;
 	}
@@ -36,13 +38,14 @@ export class JwksService {
 		return new Promise((resolve, reject) => {
 			jwt.verify(
 				token,
-				this.getKey.bind(this),
+				this.jwtSecret,
 				{
-					algorithms: ["RS256"],
+					algorithms: ["HS256"],
 					issuer: this.issuer,
 					audience: this.audience,
 				},
 				(err, decoded) => {
+					console.log(err, decoded);
 					if (err || !decoded) return reject(err);
 					resolve(decoded as JwtPayload);
 				},
