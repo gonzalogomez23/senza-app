@@ -1,12 +1,12 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import jwksClient from "jwks-rsa";
-import jwt, { JwtHeader, SigningKeyCallback } from "jsonwebtoken";
-import { JwtPayload } from "../auth.types";
+import jwt from "jsonwebtoken";
+import type { JwtPayload } from "../auth.types";
 
 @Injectable()
 export class JwksService {
-	private client: jwksClient.JwksClient;
+	private readonly client: jwksClient.JwksClient;
 	private readonly jwtSecret: string;
 	private readonly issuer: string;
 	private readonly audience: string;
@@ -25,15 +25,6 @@ export class JwksService {
 		this.audience = this.cfg.get<string>("auth.audience")!;
 	}
 
-	private getKey(header: JwtHeader, callback: SigningKeyCallback) {
-		if (!header.kid) return callback(new Error("Missing kid"));
-		this.client.getSigningKey(header.kid, (err, key) => {
-			if (err) return callback(err);
-			const signingKey = key?.getPublicKey();
-			callback(null, signingKey);
-		});
-	}
-
 	async verify(token: string): Promise<JwtPayload> {
 		return new Promise((resolve, reject) => {
 			jwt.verify(
@@ -45,7 +36,6 @@ export class JwksService {
 					audience: this.audience,
 				},
 				(err, decoded) => {
-					console.log(err, decoded);
 					if (err || !decoded) return reject(err);
 					resolve(decoded as JwtPayload);
 				},

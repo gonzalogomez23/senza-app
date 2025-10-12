@@ -1,4 +1,9 @@
-import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from "@nestjs/common";
+import {
+	type CanActivate,
+	type ExecutionContext,
+	Injectable,
+	UnauthorizedException,
+} from "@nestjs/common";
 import { JwksService } from "../services/jwks.service";
 
 @Injectable()
@@ -7,7 +12,7 @@ export class JwtAuthGuard implements CanActivate {
 
 	async canActivate(ctx: ExecutionContext): Promise<boolean> {
 		const req = ctx.switchToHttp().getRequest();
-		const auth = req.headers["authorization"] as string | undefined;
+		const auth = req.headers.authorization as string | undefined;
 		if (!auth || !auth.startsWith("Bearer "))
 			throw new UnauthorizedException("Missing bearer token");
 
@@ -16,14 +21,12 @@ export class JwtAuthGuard implements CanActivate {
 			const payload = await this.jwks.verify(token);
 			req.user = {
 				supabaseUid: String(payload.sub),
-				email: typeof payload["email"] === "string" ? payload["email"] : undefined,
+				email: typeof payload.email === "string" ? payload.email : undefined,
 				name:
-					typeof payload["user_metadata"]?.["name"] === "string"
-						? payload["user_metadata"]["name"]
-						: undefined,
+					typeof payload.user_metadata?.name === "string" ? payload.user_metadata.name : undefined,
 			};
 			return true;
-		} catch (e) {
+		} catch (_e) {
 			throw new UnauthorizedException("Invalid token");
 		}
 	}

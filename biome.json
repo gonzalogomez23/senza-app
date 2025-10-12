@@ -35,13 +35,28 @@
 	},
 	"files": {
 		"includes": [
-			"**",
-			"!**/node_modules",
-			"!**/dist",
-			"!**/.next",
-			"!**/playwright-report",
-			"!**/test-results",
-			"!**/generated/prisma"
+			"apps/**/src/**/*.ts",
+			"apps/**/src/**/*.tsx",
+			"apps/**/test/**/*.ts",
+			"apps/**/test/**/*.tsx",
+			"packages/**/src/**/*.ts",
+			"packages/**/src/**/*.tsx",
+			"packages/**/test/**/*.ts",
+			"packages/**/test/**/*.tsx",
+			"src/**/*.ts",
+			"src/**/*.tsx",
+			"test/**/*.ts",
+			"test/**/*.tsx"
+		],
+		"experimentalScannerIgnores": [
+			"**/dist/**",
+			"**/coverage/**",
+			"**/node_modules/**",
+			"**/prisma/generated/**",
+			"**/test-results/**",
+			"**/playwright-report/**",
+			"**/*.js.map",
+			"**/*.tsbuildinfo"
 		]
 	}
 }

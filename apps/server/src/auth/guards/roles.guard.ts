@@ -1,6 +1,11 @@
-import { CanActivate, ExecutionContext, Injectable, ForbiddenException } from "@nestjs/common";
+import {
+	type CanActivate,
+	type ExecutionContext,
+	Injectable,
+	ForbiddenException,
+} from "@nestjs/common";
 import { Reflector } from "@nestjs/core";
-import { Role } from "@prisma/client";
+import type { Role } from "@prisma/client";
 import { ROLES_KEY } from "../decorators/roles.decorator";
 import { PrismaService } from "../../prisma/prisma.service";
 

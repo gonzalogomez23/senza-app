@@ -12,6 +12,7 @@ import {
 import { BootstrapResponseDto } from "../dto/bootstrap.response";
 import { MeResponseDto } from "../dto/me.response";
 import { ErrorResponseDto } from "../dto/error.response";
+import type { ProfileStatus } from "@prisma/client";
 
 @ApiTags("auth")
 @Controller("auth")
@@ -78,7 +79,7 @@ export class AuthController {
 			},
 			profile: {
 				id: profile?.id ?? null,
-				status: (profile?.status as any) ?? null,
+				status: (profile?.status as ProfileStatus) ?? null,
 				slug: profile?.publicSlug ?? null,
 			},
 			checklist: {
