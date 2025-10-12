@@ -5,9 +5,14 @@ import { AppService } from "./app.service";
 import { authConfig } from "./config";
 import { HealthController } from "./health.controller";
 import { PrismaModule } from "./prisma/prisma.module";
+import { UsersModule } from "./users/users.module";
 
 @Module({
-	imports: [ConfigModule.forRoot({ isGlobal: true, load: [authConfig] }), PrismaModule],
+	imports: [
+		ConfigModule.forRoot({ isGlobal: true, load: [authConfig] }),
+		PrismaModule,
+		UsersModule,
+	],
 	controllers: [AppController, HealthController],
 	providers: [AppService],
 })

@@ -1,4 +1,4 @@
-import { PrismaClient, $Enums } from ".prisma/client";
+import { PrismaClient, $Enums } from "./generated/prisma";
 const prisma = new PrismaClient();
 
 async function main() {
