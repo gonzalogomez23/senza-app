@@ -169,6 +169,7 @@ export class ProfessionalsService {
 	}
 
 	async getAvailability(supabaseUid: string, fromISO: string, toISO: string) {
+		console.log(fromISO, toISO);
 		const { profile } = await this.requireProfessionalsProfile(supabaseUid);
 		const from = this.startOfDayUTC(fromISO);
 		const to = this.startOfDayUTC(toISO);

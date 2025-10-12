@@ -21,7 +21,7 @@ import { UpsertAvailabilityDto, GetAvailabilityQuery } from "../dto/availability
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 
 @ApiTags("professionals")
-@ApiBearerAuth("supabase-jwt")
+@ApiBearerAuth("bearer")
 @UseGuards(JwtAuthGuard)
 @Controller()
 export class ProfessionalsController {

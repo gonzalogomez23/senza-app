@@ -17,6 +17,11 @@ export class UpsertAvailabilityDto {
 }
 
 export class GetAvailabilityQuery {
-	@ApiProperty({ example: "2025-10-01" }) from!: string;
-	@ApiProperty({ example: "2025-10-31" }) to!: string;
+	@ApiProperty({ example: "2025-10-01" })
+	@IsDateString()
+	from!: string;
+
+	@ApiProperty({ example: "2025-10-31" })
+	@IsDateString()
+	to!: string;
 }

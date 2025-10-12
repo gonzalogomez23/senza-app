@@ -20,7 +20,7 @@ export class AuthController {
 	constructor(private users: UsersService) {}
 
 	@UseGuards(JwtAuthGuard)
-	@ApiBearerAuth("supabase-jwt")
+	@ApiBearerAuth("bearer")
 	@ApiOperation({
 		summary: "Bootstrap current user (idempotent)",
 		description:
@@ -39,7 +39,7 @@ export class AuthController {
 	}
 
 	@UseGuards(JwtAuthGuard)
-	@ApiBearerAuth("supabase-jwt")
+	@ApiBearerAuth("bearer")
 	@ApiOperation({
 		summary: "Get current user, profile, and onboarding checklist",
 	})
