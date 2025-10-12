@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
-import { $Enums } from "../../prisma/generated/prisma";
+import { $Enums } from "@prisma/client";
 
 @Injectable()
 export class UsersService {

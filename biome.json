@@ -5,6 +5,11 @@
 		"indentWidth": 2,
 		"lineWidth": 100
 	},
+	"javascript": {
+		"parser": {
+			"unsafeParameterDecoratorsEnabled": true
+		}
+	},
 	"linter": {
 		"enabled": true,
 		"rules": {
