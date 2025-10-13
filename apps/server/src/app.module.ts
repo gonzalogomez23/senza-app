@@ -7,6 +7,7 @@ import { authConfig } from "./config";
 import { HealthController } from "./health.controller";
 import { PrismaModule } from "./prisma/prisma.module";
 import { ProfessionalsModule } from "./professionals/professionals.module";
+import { PublicModule } from "./public/public.module";
 import { UsersModule } from "./users/users.module";
 
 @Module({
@@ -15,6 +16,7 @@ import { UsersModule } from "./users/users.module";
 		ConfigModule.forRoot({ isGlobal: true, load: [authConfig] }),
 		PrismaModule,
 		ProfessionalsModule,
+		PublicModule,
 		UsersModule,
 	],
 	controllers: [AppController, HealthController],
