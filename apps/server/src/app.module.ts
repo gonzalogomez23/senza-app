@@ -1,5 +1,6 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
+import { ThrottlerModule } from "@nestjs/throttler";
 import { AdminModule } from "./admin/admin.module";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
@@ -19,6 +20,12 @@ import { UsersModule } from "./users/users.module";
 		PrismaModule,
 		ProfessionalsModule,
 		PublicModule,
+		ThrottlerModule.forRoot([
+			{
+				ttl: 60,
+				limit: 10,
+			},
+		]),
 		UsersModule,
 	],
 	controllers: [AppController, HealthController],
