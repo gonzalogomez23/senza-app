@@ -6,7 +6,7 @@ import { CurrentUser } from "../../auth/decorators/current-user.decorator";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 
 @ApiTags("admin")
-@ApiBearerAuth("supabase-jwt")
+@ApiBearerAuth("bearer")
 @UseGuards(JwtAuthGuard)
 @Controller("admin")
 export class AdminController {
