@@ -1,0 +1,15 @@
+{
+  "name": "@senza/types",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    "./schemas": "./src/schemas"
+  },
+  "dependencies": {
+    "zod": "4.1.12"
+  }
+}
