@@ -15,7 +15,7 @@ export class PublicService {
 				availability: { orderBy: { date: "asc" } },
 			},
 		});
-		if (!profile || (profile.status !== "PUBLISHED" && profile.status !== "VERIFIED")) {
+		if (!profile || profile.status !== "VERIFIED") {
 			throw new NotFoundException("Profile not found");
 		}
 
