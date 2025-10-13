@@ -15,6 +15,7 @@ describe("ProfessionalsService", () => {
 		},
 		professionalProfile: {
 			findUnique: jest.fn(),
+			findMany: jest.fn(),
 			create: jest.fn(),
 			update: jest.fn(),
 		},
@@ -27,12 +28,15 @@ describe("ProfessionalsService", () => {
 		},
 		menu: {
 			findMany: jest.fn(),
+			findUnique: jest.fn(),
 			create: jest.fn(),
 			update: jest.fn(),
 			delete: jest.fn(),
 		},
 		availability: {
 			findMany: jest.fn(),
+			findUnique: jest.fn(),
+			create: jest.fn(),
 			upsert: jest.fn(),
 			delete: jest.fn(),
 		},
@@ -323,6 +327,133 @@ describe("ProfessionalsService", () => {
 		});
 	});
 
+	describe("updateMenu", () => {
+		it("should update menu successfully", async () => {
+			const dto = { title: "Updated Menu", description: "Updated Description", priceCents: 3500 };
+			const mockUser = { id: "user123", professionalProfile: { id: "profile123" } };
+			const mockExistingMenu = { id: "menu1", professionalProfileId: "profile123" };
+			const mockMenu = { id: "menu1", professionalProfileId: "profile123", ...dto };
+
+			// Mock price bounds
+			process.env.MIN_PRICE_CENTS = "1000";
+			process.env.MAX_PRICE_CENTS = "10000";
+
+			jest
+				.spyOn(service, "requireProfessionalsProfile")
+				.mockResolvedValue({ user: mockUser, profile: { id: "profile123" } } as any);
+			mockPrismaService.professionalProfile.findUnique.mockResolvedValue({
+				id: "profile123",
+				minPriceCents: null,
+				maxPriceCents: null,
+			} as any);
+			mockPrismaService.menu.findUnique.mockResolvedValue(mockExistingMenu as any);
+			mockPrismaService.menu.update.mockResolvedValue(mockMenu as any);
+
+			const result = await service.updateMenu("user123", "menu1", dto);
+
+			expect(mockPrismaService.menu.update).toHaveBeenCalledWith({
+				where: { id: "menu1" },
+				data: dto,
+			});
+			expect(result).toEqual(mockMenu);
+		});
+	});
+
+	describe("deleteMenu", () => {
+		it("should delete menu successfully", async () => {
+			const mockUser = { id: "user123", professionalProfile: { id: "profile123" } };
+			const mockExistingMenu = { id: "menu1", professionalProfileId: "profile123" };
+
+			jest
+				.spyOn(service, "requireProfessionalsProfile")
+				.mockResolvedValue({ user: mockUser, profile: { id: "profile123" } } as any);
+			mockPrismaService.menu.findUnique.mockResolvedValue(mockExistingMenu as any);
+			mockPrismaService.menu.delete.mockResolvedValue({ id: "menu1" } as any);
+
+			const result = await service.deleteMenu("user123", "menu1");
+
+			expect(mockPrismaService.menu.delete).toHaveBeenCalledWith({
+				where: { id: "menu1" },
+			});
+			expect(result).toEqual({ ok: true });
+		});
+	});
+
+	describe("getAvailability", () => {
+		it("should return availability within date range", async () => {
+			const mockUser = { id: "user123", professionalProfile: { id: "profile123" } };
+			const mockAvailability = [
+				{ id: "avail1", date: new Date("2024-01-01"), isAvailable: true },
+				{ id: "avail2", date: new Date("2024-01-02"), isAvailable: false },
+			];
+
+			jest
+				.spyOn(service, "requireProfessionalsProfile")
+				.mockResolvedValue({ user: mockUser, profile: { id: "profile123" } } as any);
+			mockPrismaService.availability.findMany.mockResolvedValue(mockAvailability as any);
+
+			const result = await service.getAvailability("user123", "2024-01-01", "2024-01-02");
+
+			expect(mockPrismaService.availability.findMany).toHaveBeenCalledWith({
+				where: {
+					professionalProfileId: "profile123",
+					date: {
+						gte: new Date("2024-01-01T00:00:00.000Z"),
+						lte: new Date("2024-01-02T00:00:00.000Z"),
+					},
+				},
+				orderBy: { date: "asc" },
+			});
+			expect(result).toEqual(mockAvailability);
+		});
+	});
+
+	describe("upsertAvailability", () => {
+		it("should upsert availability successfully", async () => {
+			const dto = { date: "2024-01-01", isAvailable: true };
+			const mockUser = { id: "user123", professionalProfile: { id: "profile123" } };
+			const mockAvailability = { id: "avail1", date: new Date("2024-01-01"), isAvailable: true };
+
+			jest
+				.spyOn(service, "requireProfessionalsProfile")
+				.mockResolvedValue({ user: mockUser, profile: { id: "profile123" } } as any);
+			mockPrismaService.availability.findUnique.mockResolvedValue(null);
+			mockPrismaService.availability.create.mockResolvedValue(mockAvailability as any);
+
+			const result = await service.upsertAvailability("user123", dto);
+
+			expect(mockPrismaService.availability.create).toHaveBeenCalledWith({
+				data: {
+					professionalProfileId: "profile123",
+					date: new Date("2024-01-01T00:00:00.000Z"),
+					isAvailable: true,
+					notes: null,
+				},
+			});
+			expect(result).toEqual(mockAvailability);
+		});
+	});
+
+	describe("deleteAvailability", () => {
+		it("should delete availability successfully", async () => {
+			const mockUser = { id: "user123", professionalProfile: { id: "profile123" } };
+			const mockExistingAvailability = { id: "avail1", professionalProfileId: "profile123" };
+
+			jest
+				.spyOn(service, "requireProfessionalsProfile")
+				.mockResolvedValue({ user: mockUser, profile: { id: "profile123" } } as any);
+			mockPrismaService.availability.findUnique.mockResolvedValue(mockExistingAvailability as any);
+			mockPrismaService.availability.delete.mockResolvedValue({ id: "avail1" } as any);
+
+			const result = await service.deleteAvailability("user123", "avail1");
+
+			expect(mockPrismaService.availability.delete).toHaveBeenCalledWith({
+				where: { id: "avail1" },
+			});
+			expect(result).toEqual({ ok: true });
+		});
+	});
+
 	describe("publishProfile", () => {
 		it("should publish profile successfully when requirements met", async () => {
 			const mockUser = { id: "user123", professionalProfile: { id: "profile123" } };
@@ -371,6 +502,92 @@ describe("ProfessionalsService", () => {
 			mockPrismaService.professionalProfile.findUnique.mockResolvedValue(mockProfile as any);
 
 			await expect(service.publishProfile("user123")).rejects.toThrow(BadRequestException);
+		});
+	});
+
+	describe("verifyProfile", () => {
+		it("should verify profile successfully", async () => {
+			const mockAdmin = { id: "admin123", role: "ADMIN" };
+			const mockUpdatedProfile = { id: "profile123", status: "VERIFIED" };
+
+			mockPrismaService.user.findUnique.mockResolvedValue(mockAdmin as any);
+			mockPrismaService.professionalProfile.update.mockResolvedValue(mockUpdatedProfile as any);
+
+			const result = await service.verifyProfile("admin123", "profile123");
+
+			expect(mockPrismaService.professionalProfile.update).toHaveBeenCalledWith({
+				where: { id: "profile123" },
+				data: {
+					status: "VERIFIED",
+					verifiedAt: expect.any(Date),
+					verifiedById: "admin123",
+				},
+			});
+			expect(result).toEqual({ ok: true, status: "VERIFIED" });
+		});
+	});
+
+	describe("unverifyProfile", () => {
+		it("should unverify profile successfully", async () => {
+			const mockAdmin = { id: "admin123", role: "ADMIN" };
+			const mockUpdatedProfile = { id: "profile123", status: "PUBLISHED" };
+
+			mockPrismaService.user.findUnique.mockResolvedValue(mockAdmin as any);
+			mockPrismaService.professionalProfile.update.mockResolvedValue(mockUpdatedProfile as any);
+
+			const result = await service.unverifyProfile("admin123", "profile123");
+
+			expect(mockPrismaService.professionalProfile.update).toHaveBeenCalledWith({
+				where: { id: "profile123" },
+				data: {
+					status: "PUBLISHED",
+					verifiedAt: null,
+					verifiedById: null,
+				},
+			});
+			expect(result).toEqual({ ok: true, status: "PUBLISHED" });
+		});
+	});
+
+	describe("listPending", () => {
+		it("should return pending profiles", async () => {
+			const mockProfiles = [
+				{
+					id: "profile1",
+					displayName: "Chef One",
+					status: "PUBLISHED",
+					user: { name: "John Doe", email: "john@example.com" },
+				},
+				{
+					id: "profile2",
+					displayName: "Chef Two",
+					status: "PUBLISHED",
+					user: { name: "Jane Doe", email: "jane@example.com" },
+				},
+			];
+
+			mockPrismaService.professionalProfile.findMany.mockResolvedValue(mockProfiles as any);
+
+			const result = await service.listPending();
+
+			expect(mockPrismaService.professionalProfile.findMany).toHaveBeenCalledWith({
+				where: { status: "PUBLISHED" },
+				select: {
+					id: true,
+					displayName: true,
+					photoUrl: true,
+					publicSlug: true,
+					createdAt: true,
+					user: {
+						select: {
+							name: true,
+							email: true,
+						},
+					},
+				},
+				orderBy: { createdAt: "asc" },
+			});
+			expect(result).toEqual(mockProfiles);
 		});
 	});
 });
