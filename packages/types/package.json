@@ -2,12 +2,11 @@
   "name": "@senza/types",
   "version": "0.0.0",
   "private": true,
-  "type": "module",
   "files": [
     "src"
   ],
   "exports": {
-    "./schemas": "./src/schemas"
+    "./schemas": "./src/schemas/index.ts"
   },
   "dependencies": {
     "zod": "4.1.12"
