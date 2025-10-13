@@ -3,6 +3,7 @@ import { NestFactory } from "@nestjs/core";
 import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
 import helmet from "helmet";
 import { AppModule } from "./app.module";
+import { GlobalHttpExceptionFilter } from "./common/filters/http-exception.filter";
 import { PrismaService } from "./prisma/prisma.service";
 
 async function bootstrap() {
@@ -41,6 +42,8 @@ async function bootstrap() {
 			},
 		}),
 	);
+
+	app.useGlobalFilters(new GlobalHttpExceptionFilter());
 
 	const prisma = app.get(PrismaService);
 	await prisma.enableShutdownHooks(app);
