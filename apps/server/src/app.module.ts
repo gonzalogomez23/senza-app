@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { ThrottlerModule } from "@nestjs/throttler";
+import { LoggerModule } from "./logger/logger.module";
 import { AdminModule } from "./admin/admin.module";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
@@ -17,6 +18,7 @@ import { UsersModule } from "./users/users.module";
 		AdminModule,
 		AuthModule,
 		ConfigModule.forRoot({ isGlobal: true, load: [authConfig] }),
+		LoggerModule,
 		PrismaModule,
 		ProfessionalsModule,
 		PublicModule,
