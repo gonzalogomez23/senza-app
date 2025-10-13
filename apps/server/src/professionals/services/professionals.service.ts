@@ -1,4 +1,9 @@
-import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+	BadRequestException,
+	ForbiddenException,
+	Injectable,
+	NotFoundException,
+} from "@nestjs/common";
 import type { ProfileStatus } from "@prisma/client";
 import slugify from "slugify";
 import { PrismaService } from "../../prisma/prisma.service";
@@ -270,5 +275,42 @@ export class ProfessionalsService {
 			data: { status: nextStatus },
 		});
 		return { ok: true, status: nextStatus };
+	}
+
+	async verifyProfile(adminSupabaseUid: string, professionalProfileId: string) {
+		const admin = await this.prisma.user.findUnique({ where: { supabaseUid: adminSupabaseUid } });
+		if (!admin || admin.role !== "ADMIN") throw new ForbiddenException("Admin only");
+
+		await this.prisma.professionalProfile.update({
+			where: { id: professionalProfileId },
+			data: { status: "VERIFIED", verifiedAt: new Date(), verifiedById: admin.id },
+		});
+		return { ok: true, status: "VERIFIED" };
+	}
+
+	async unverifyProfile(adminSupabaseUid: string, professionalProfileId: string) {
+		const admin = await this.prisma.user.findUnique({ where: { supabaseUid: adminSupabaseUid } });
+		if (!admin || admin.role !== "ADMIN") throw new ForbiddenException("Admin only");
+
+		await this.prisma.professionalProfile.update({
+			where: { id: professionalProfileId },
+			data: { status: "PUBLISHED", verifiedAt: null, verifiedById: null },
+		});
+		return { ok: true, status: "PUBLISHED" };
+	}
+
+	async listPending() {
+		return this.prisma.professionalProfile.findMany({
+			where: { status: "PUBLISHED" },
+			select: {
+				id: true,
+				publicSlug: true,
+				displayName: true,
+				photoUrl: true,
+				createdAt: true,
+				user: { select: { email: true, name: true } },
+			},
+			orderBy: { createdAt: "asc" },
+		});
 	}
 }
