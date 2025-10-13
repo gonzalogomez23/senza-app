@@ -1,7 +1,8 @@
 import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
 import type { ProfileStatus } from "@prisma/client";
-import { PrismaService } from "../../prisma/prisma.service";
 import slugify from "slugify";
+import { PrismaService } from "../../prisma/prisma.service";
+import { UrlSignerService } from "./url-signer.service";
 
 function asKebab(input: string) {
 	return slugify(input, { lower: true, strict: true, trim: true });
@@ -9,7 +10,10 @@ function asKebab(input: string) {
 
 @Injectable()
 export class ProfessionalsService {
-	constructor(private prisma: PrismaService) {}
+	constructor(
+		private prisma: PrismaService,
+		private urlSigner: UrlSignerService,
+	) {}
 
 	async requireProfessionalsProfile(supabaseUid: string) {
 		const user = await this.prisma.user.findUnique({
@@ -28,7 +32,7 @@ export class ProfessionalsService {
 
 	async getProfile(supabaseUid: string) {
 		const { user } = await this.requireProfessionalsProfile(supabaseUid);
-		return this.prisma.professionalProfile.findUnique({
+		const profile = await this.prisma.professionalProfile.findUnique({
 			where: { userId: user.id },
 			include: {
 				cuisines: { include: { cuisine: true } },
@@ -36,6 +40,17 @@ export class ProfessionalsService {
 				availability: true,
 			},
 		});
+
+		const signedPhotoUrl = await this.urlSigner.sign(profile?.photoUrl ?? "");
+		const signedIntroVideoUrl = await this.urlSigner.sign(profile?.introVideoUrl ?? "");
+		const signedVideoThumbUrl = await this.urlSigner.sign(profile?.videoThumbUrl ?? "");
+
+		return {
+			...profile,
+			signedPhotoUrl,
+			signedIntroVideoUrl,
+			signedVideoThumbUrl,
+		};
 	}
 
 	async updateProfile(
@@ -110,18 +125,25 @@ export class ProfessionalsService {
 	}
 
 	async listMenus(supabaseUid: string) {
-		const { user, profile } = await this.requireProfessionalsProfile(supabaseUid);
-		return this.prisma.menu.findMany({
+		const { profile } = await this.requireProfessionalsProfile(supabaseUid);
+		const menus = await this.prisma.menu.findMany({
 			where: { professionalProfileId: profile.id },
 			orderBy: { createdAt: "desc" },
 		});
+
+		return await Promise.all(
+			menus.map(async (menu) => {
+				const signedUrl = await this.urlSigner.sign(menu.imageUrl ?? "");
+				return { ...menu, imageUrl: signedUrl };
+			}),
+		);
 	}
 
 	async createMenu(
 		supabaseUid: string,
 		dto: { title: string; description: string; priceCents: number; imageUrl?: string },
 	) {
-		const { user, profile } = await this.requireProfessionalsProfile(supabaseUid);
+		const { profile } = await this.requireProfessionalsProfile(supabaseUid);
 		const { min, max } = await this.resolvePriceBounds(profile.id);
 		this.ensurePriceWithin(dto.priceCents, min, max);
 
