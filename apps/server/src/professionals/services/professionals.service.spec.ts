@@ -2,10 +2,12 @@ import { Test, type TestingModule } from "@nestjs/testing";
 import { BadRequestException, NotFoundException } from "@nestjs/common";
 import { ProfessionalsService } from "./professionals.service";
 import { PrismaService } from "../../prisma/prisma.service";
+import { UrlSignerService } from "./url-signer.service";
 
 describe("ProfessionalsService", () => {
 	let service: ProfessionalsService;
 	let prismaService: jest.Mocked<PrismaService>;
+	let urlSignerService: jest.Mocked<UrlSignerService>;
 
 	const mockPrismaService = {
 		user: {
@@ -36,6 +38,10 @@ describe("ProfessionalsService", () => {
 		},
 	};
 
+	const mockUrlSignerService = {
+		sign: jest.fn(),
+	};
+
 	beforeEach(async () => {
 		jest.clearAllMocks();
 
@@ -46,11 +52,16 @@ describe("ProfessionalsService", () => {
 					provide: PrismaService,
 					useValue: mockPrismaService,
 				},
+				{
+					provide: UrlSignerService,
+					useValue: mockUrlSignerService,
+				},
 			],
 		}).compile();
 
 		service = module.get<ProfessionalsService>(ProfessionalsService);
 		prismaService = module.get(PrismaService);
+		urlSignerService = module.get(UrlSignerService);
 	});
 
 	it("should be defined", () => {

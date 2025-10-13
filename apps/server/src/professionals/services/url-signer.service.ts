@@ -12,7 +12,7 @@ export class UrlSignerService {
 		if (!loc) return null;
 		if (!loc.startsWith("storage://")) return loc;
 
-		const [, bucket, ...rest] = loc.replace("storage://", "").split("/");
+		const [bucket, ...rest] = loc.replace("storage://", "").split("/");
 		const key = rest.join("/");
 
 		const { data, error } = await this.supabase.storage
