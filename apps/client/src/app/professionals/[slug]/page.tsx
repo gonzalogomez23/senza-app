@@ -1,3 +1,5 @@
+import { api } from "../../../lib/api";
+
 type PublicProfile = {
 	slug: string;
 	displayName: string;
@@ -12,11 +14,9 @@ type PublicProfile = {
 };
 
 async function getProfile(slug: string): Promise<PublicProfile> {
-	const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/profiles/${slug}`, {
+	return api(`/api/profiles/${slug}`, {
 		next: { revalidate: 60 },
 	});
-	if (!res.ok) throw new Error("Not found");
-	return res.json();
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
