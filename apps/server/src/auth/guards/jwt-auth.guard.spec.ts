@@ -1,5 +1,6 @@
 import { Test, type TestingModule } from "@nestjs/testing";
 import { type ExecutionContext, UnauthorizedException } from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
 import { JwtAuthGuard } from "./jwt-auth.guard";
 import { JwksService } from "../services/jwks.service";
 
@@ -18,6 +19,10 @@ describe("JwtAuthGuard", () => {
 				{
 					provide: JwksService,
 					useValue: mockJwksService,
+				},
+				{
+					provide: Reflector,
+					useValue: { getAllAndOverride: jest.fn().mockReturnValue(false) },
 				},
 			],
 		}).compile();
@@ -38,7 +43,9 @@ describe("JwtAuthGuard", () => {
 			switchToHttp: () => ({
 				getRequest: () => mockRequest,
 			}),
-		} as ExecutionContext;
+			getHandler: () => ({}) as any,
+			getClass: () => class {} as any,
+		} as unknown as ExecutionContext;
 	};
 
 	it("should be defined", () => {
