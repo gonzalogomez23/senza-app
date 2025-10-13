@@ -5,10 +5,5 @@
   "files": [
     "src"
   ],
-  "exports": {
-    "./schemas": "./src/schemas/index.ts"
-  },
-  "dependencies": {
-    "zod": "4.1.12"
-  }
+  "exports": {}
 }
