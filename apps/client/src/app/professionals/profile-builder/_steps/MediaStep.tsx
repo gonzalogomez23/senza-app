@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../../../../lib/supabase/client";
-import { photoPath } from "../../../../lib/storagePaths";
-import { uploadImage } from "../../../../lib/upload";
+import { photoPath, thumbPath, videoPath } from "../../../../lib/storagePaths";
+import { uploadImage, uploadThumb, uploadVideo } from "../../../../lib/upload";
+import { grabVideoFrame } from "../../../../lib/videoThumb";
 
 type Props = {
 	accessToken: string;
@@ -16,6 +17,10 @@ export default function MediaStep({ accessToken, profile }: Props) {
 	const [photoPreview, setPhotoPreview] = useState<string | null>(null);
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+	const [videoFile, setVideoFile] = useState<File | null>(null);
+	const [videoPreviewUrl, setVideoPreviewUrl] = useState<string | null>(null);
+	const [videoError, setVideoError] = useState<string | null>(null);
+	const [savingVideo, setSavingVideo] = useState(false);
 
 	useEffect(() => {
 		let mounted = true;
@@ -81,6 +86,63 @@ export default function MediaStep({ accessToken, profile }: Props) {
 		}
 	}, [accessToken, photoFile, uid]);
 
+	const onPickVideo = useCallback((file?: File | null) => {
+		setVideoError(null);
+		if (!file) {
+			setVideoFile(null);
+			setVideoPreviewUrl(null);
+			return;
+		}
+		if (!file.type.startsWith("video/")) {
+			setVideoError("Please pick a video file");
+			return;
+		}
+		if (file.size > 200 * 1024 * 1024) {
+			setVideoError("Video too large (max 200MB)");
+			return;
+		}
+		setVideoFile(file);
+		setVideoPreviewUrl(URL.createObjectURL(file));
+	}, []);
+
+	const saveVideo = useCallback(async () => {
+		if (!videoFile) return;
+		if (!uid) {
+			setVideoError("No Supabase user id");
+			return;
+		}
+		setSavingVideo(true);
+		try {
+			const vPath = videoPath(uid);
+			await uploadVideo(videoFile, vPath);
+
+			const thumbBlob = await grabVideoFrame(videoFile, 1);
+			const tPath = thumbPath(uid, vPath);
+			await uploadThumb(thumbBlob, tPath);
+
+			const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001") + "/api";
+			const res = await fetch(`${apiBase}/professionals/profile`, {
+				method: "PATCH",
+				headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+				body: JSON.stringify({
+					introVideoUrl: `storage://dev-assets/${vPath}`,
+					videoThumbUrl: `storage://dev-assets/${tPath}`,
+				}),
+			});
+			if (!res.ok) {
+				const payload = await res.json().catch(() => ({}));
+				throw new Error(payload?.message || "Failed to save video");
+			}
+
+			setVideoFile(null);
+			setVideoPreviewUrl(null);
+		} catch (e: any) {
+			setVideoError(e?.message || "Upload failed");
+		} finally {
+			setSavingVideo(false);
+		}
+	}, [accessToken, uid, videoFile]);
+
 	return (
 		<section className="space-y-4">
 			{error && (
@@ -114,7 +176,44 @@ export default function MediaStep({ accessToken, profile }: Props) {
 				</div>
 			</div>
 
-			<div className="flex justify-end">
+			<div className="grid gap-2">
+				<label htmlFor="intro-vide" className="text-sm font-medium">
+					Intro video
+				</label>
+				{videoError && (
+					<div className="rounded border border-red-300 bg-red-50 p-2 text-sm text-red-700">
+						{videoError}
+					</div>
+				)}
+				<div className="space-y-3">
+					<div className="aspect-video w-full overflow-hidden rounded-lg border bg-black/5">
+						{videoPreviewUrl ? (
+							<video className="h-full w-full" controls src={videoPreviewUrl} />
+						) : profile?.introVideoUrl ? (
+							<video
+								className="h-full w-full"
+								controls
+								src={profile.introVideoUrl}
+								poster={profile.videoThumbUrl ?? undefined}
+							/>
+						) : (
+							<div className="flex h-full w-full items-center justify-center text-xs text-gray-500">
+								No video selected
+							</div>
+						)}
+					</div>
+					<div className="flex items-center gap-3">
+						<input
+							id="intro-video"
+							type="file"
+							accept="video/*"
+							onChange={(e) => onPickVideo(e.target.files?.[0] || null)}
+						/>
+					</div>
+				</div>
+			</div>
+
+			<div className="flex justify-end gap-2">
 				<button
 					type="button"
 					onClick={save}
@@ -122,6 +221,14 @@ export default function MediaStep({ accessToken, profile }: Props) {
 					className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
 				>
 					{saving ? "Saving…" : "Save photo"}
+				</button>
+				<button
+					type="button"
+					onClick={saveVideo}
+					disabled={savingVideo || !saveVideo}
+					className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
+				>
+					{saving ? "Saving…" : "Save video"}
 				</button>
 			</div>
 		</section>

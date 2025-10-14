@@ -35,8 +35,12 @@ export async function uploadVideo(file: File, path: string, onProgress?: (p: num
 	return { key: path };
 }
 
-export async function createSignedUrl(key: string, expiresInSec = 60 * 60) {
-	const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(key, expiresInSec);
+export async function uploadThumb(blob: Blob, path: string) {
+	const { error } = await supabase.storage.from(BUCKET).upload(path, blob, {
+		cacheControl: "3600",
+		upsert: true,
+		contentType: "image/jpeg",
+	});
 	if (error) throw error;
-	return data.signedUrl;
+	return { key: path };
 }
