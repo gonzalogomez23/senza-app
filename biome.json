@@ -21,7 +21,8 @@
 			"a11y": {
 				"noSvgWithoutTitle": "off",
 				"useValidAnchor": "off",
-				"useMediaCaption": "off"
+				"useMediaCaption": "off",
+				"useSemanticElements": "warn"
 			},
 			"correctness": {
 				"useUniqueElementIds": "off"
