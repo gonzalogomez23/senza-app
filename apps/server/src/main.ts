@@ -1,12 +1,36 @@
 import { ValidationPipe } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { SwaggerModule, DocumentBuilder } from "@nestjs/swagger";
+import helmet from "helmet";
 import { AppModule } from "./app.module";
+import { GlobalHttpExceptionFilter } from "./common/filters/http-exception.filter";
 import { PrismaService } from "./prisma/prisma.service";
 
 async function bootstrap() {
 	const app = await NestFactory.create(AppModule);
 	app.enableCors({ origin: process.env.FRONTEND_ORIGIN?.split(",") || true, credentials: true });
+
+	app.setGlobalPrefix("api");
+
+	app.use(
+		helmet({
+			crossOriginOpenerPolicy: { policy: "same-origin" },
+			crossOriginEmbedderPolicy: false, // allow <video> signed URLs
+		}),
+	);
+
+	app.enableCors({
+		origin: [
+			"http://localhost:3001",
+			"http://localhost:3002",
+			"http://localhost:3003",
+			"https://www.senzaapp.com",
+			"https://client.senzaapp.com",
+		],
+		credentials: true,
+		allowedHeaders: ["Content-Type", "Authorization"],
+		methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+	});
 
 	app.useGlobalPipes(
 		new ValidationPipe({
@@ -18,6 +42,8 @@ async function bootstrap() {
 			},
 		}),
 	);
+
+	app.useGlobalFilters(new GlobalHttpExceptionFilter());
 
 	const prisma = app.get(PrismaService);
 	await prisma.enableShutdownHooks(app);

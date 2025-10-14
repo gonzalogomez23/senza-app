@@ -1,42 +1,82 @@
-import { PrismaClient, UserRole, BookingStatus } from "@prisma/client";
+import { PrismaClient, $Enums } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-	const client = await prisma.user.upsert({
-		where: { email: "client@example.com" },
+	const italianCuisine = await prisma.cuisine.upsert({
+		where: { slug: "italian" },
 		update: {},
 		create: {
-			email: "client@example.com",
-			name: "First Client",
-			role: UserRole.CLIENT,
-			clientProfile: { create: { city: "Dublin", phone: "+353600000000" } },
+			slug: "italian",
+			label: "Italian",
 		},
 	});
 
-	const chef = await prisma.user.upsert({
+	const spanishCuisine = await prisma.cuisine.upsert({
+		where: { slug: "spanish" },
+		update: {},
+		create: {
+			slug: "spanish",
+			label: "Spanish",
+		},
+	});
+
+	await prisma.user.upsert({
+		where: { email: "client@example.com" },
+		update: {},
+		create: {
+			supabaseUid: "client-supabase-uid-123",
+			email: "client@example.com",
+			name: "First Client",
+			role: $Enums.Role.CLIENT,
+		},
+	});
+
+	await prisma.user.upsert({
 		where: { email: "chef@example.com" },
 		update: {},
 		create: {
+			supabaseUid: "chef-supabase-uid-456",
 			email: "chef@example.com",
 			name: "Chef Pablo",
-			role: UserRole.PROFESSIONAL,
-			chefProfile: {
-				create: { baseCity: "Dublin", cuisineTags: ["Italian", "Tapas"], hourlyRate: 5000 },
+			role: $Enums.Role.PROFESSIONAL,
+			professionalProfile: {
+				create: {
+					displayName: "Chef Pablo - Italian & Spanish Cuisine",
+					bio: "Experienced chef specializing in authentic Italian and Spanish dishes",
+					status: $Enums.ProfileStatus.PUBLISHED,
+					publicSlug: "chef-pablo",
+					minPriceCents: 5000,
+					maxPriceCents: 15000,
+					cuisines: {
+						create: [{ cuisineId: italianCuisine.id }, { cuisineId: spanishCuisine.id }],
+					},
+					menus: {
+						create: [
+							{
+								title: "Italian Family Feast",
+								description: "Traditional Italian dishes perfect for family gatherings",
+								priceCents: 8000,
+							},
+							{
+								title: "Spanish Tapas Experience",
+								description: "Authentic Spanish tapas selection",
+								priceCents: 6500,
+							},
+						],
+					},
+				},
 			},
 		},
 	});
 
-	await prisma.booking.create({
-		data: {
-			status: BookingStatus.PENDING,
-			date: new Date(Date.now() + 7 * 24 * 3600 * 1000),
-			location: "Client Home, Dublin",
-			guestCount: 6,
-			subtotalCents: 25000,
-			feeCents: 0,
-			totalCents: 25000,
-			clientId: client.id,
-			chefId: chef.id,
+	await prisma.user.upsert({
+		where: { email: "admin@example.com" },
+		update: {},
+		create: {
+			supabaseUid: "admin-supabase-uid-789",
+			email: "admin@example.com",
+			name: "System Admin",
+			role: $Enums.Role.ADMIN,
 		},
 	});
 

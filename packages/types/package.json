@@ -1,0 +1,9 @@
+{
+  "name": "@senza/types",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "src"
+  ],
+  "exports": {}
+}

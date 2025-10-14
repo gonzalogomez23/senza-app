@@ -1,4 +1,9 @@
-import { INestApplication, Injectable, OnModuleInit, OnModuleDestroy } from "@nestjs/common";
+import {
+	type INestApplication,
+	Injectable,
+	type OnModuleInit,
+	type OnModuleDestroy,
+} from "@nestjs/common";
 import { PrismaClient } from "@prisma/client";
 
 @Injectable()
