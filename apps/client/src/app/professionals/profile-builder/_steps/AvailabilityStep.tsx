@@ -128,7 +128,7 @@ export default function AvailabilityStep({ accessToken }: Props) {
 	}, []);
 
 	const goNext = useCallback(() => {
-		router.push(`/chef/profile-builder?step=${nextStep(step)}`);
+		router.push(`/professionals/profile-builder?step=${nextStep(step)}`);
 	}, [router, step]);
 
 	return (
