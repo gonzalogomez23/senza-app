@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useToast } from "../../../../components/ToastProvider";
+import { normalizeApiError } from "../../../../lib/apiError";
 
 type Props = {
 	accessToken: string;
@@ -15,6 +17,8 @@ export default function ReviewStep({ accessToken, profile }: Props) {
 	const [publishing, setPublishing] = useState(false);
 	const [err, setErr] = useState<string | null>(null);
 	const [success, setSuccess] = useState(false);
+
+	const { show } = useToast();
 
 	const publish = useCallback(async () => {
 		setErr(null);
@@ -30,16 +34,18 @@ export default function ReviewStep({ accessToken, profile }: Props) {
 				throw new Error(payload?.message || "Failed to publish");
 			}
 			setSuccess(true);
+			show({ variant: "success", message: "Profile submitted for review" });
 		} catch (e: any) {
 			setErr(e?.message || "Failed to publish profile");
+			show({ variant: "error", title: "Publish failed", message: normalizeApiError(e) });
 		} finally {
 			setPublishing(false);
 		}
-	}, [accessToken]);
+	}, [accessToken, show]);
 
 	const editStep = useCallback(
 		(n: number) => {
-			router.push(`/chef/profile-builder?step=${n}`);
+			router.push(`/professionals/profile-builder?step=${n}`);
 		},
 		[router],
 	);

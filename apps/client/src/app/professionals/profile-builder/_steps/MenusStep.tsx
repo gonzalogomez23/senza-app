@@ -6,6 +6,8 @@ import { menuImagePath } from "../../../../lib/storagePaths";
 import { uploadImage } from "../../../../lib/upload";
 import { nextStep, toStepNumber } from "../_utils/steps";
 import { supabase } from "../../../../lib/supabase/client";
+import { useToast } from "../../../../components/ToastProvider";
+import { normalizeApiError } from "../../../../lib/apiError";
 
 type Menu = {
 	id: string;
@@ -25,6 +27,8 @@ export default function MenusStep({ accessToken }: Props) {
 	const router = useRouter();
 	const params = useSearchParams();
 	const step = toStepNumber(params.get("step"));
+
+	const { show } = useToast();
 
 	const API = useMemo(
 		() => (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001") + "/api",
@@ -138,13 +142,15 @@ export default function MenusStep({ accessToken }: Props) {
 			setPrice("");
 			setNewImg(null);
 
+			show({ variant: "success", message: "Menu created" });
 			await loadMenus();
 		} catch (e: any) {
 			setErr(e?.message || "Failed to create menu");
+			show({ variant: "error", title: "Create menu failed", message: normalizeApiError(e) });
 		} finally {
 			setSaving(false);
 		}
-	}, [API, accessToken, desc, eurosToCents, loadMenus, newImg, price, title, uid]);
+	}, [API, accessToken, desc, eurosToCents, loadMenus, newImg, price, title, uid, show]);
 
 	const openEdit = useCallback((m: Menu) => {
 		setEditing(m);
@@ -180,13 +186,15 @@ export default function MenusStep({ accessToken }: Props) {
 			}
 			setEditing(null);
 			setEditImg(null);
+			show({ variant: "success", message: "Menu updated" });
 			await loadMenus();
 		} catch (e: any) {
 			setErr(e?.message || "Failed to update menu");
+			show({ variant: "error", title: "Update menu failed", message: normalizeApiError(e) });
 		} finally {
 			setUpdating(false);
 		}
-	}, [API, accessToken, editImg, editing, loadMenus, uid]);
+	}, [API, accessToken, editImg, editing, loadMenus, uid, show]);
 
 	const deleteMenu = useCallback(
 		async (id: string) => {
@@ -202,12 +210,14 @@ export default function MenusStep({ accessToken }: Props) {
 					const payload = await res.json().catch(() => ({}));
 					throw new Error(payload?.message || "Failed to delete menu");
 				}
+				show({ variant: "success", message: "Menu deleted" });
 				await loadMenus();
 			} catch (e: any) {
 				setErr(e?.message || "Failed to delete menu");
+				show({ variant: "error", title: "Delete menu failed", message: normalizeApiError(e) });
 			}
 		},
-		[API, accessToken, loadMenus],
+		[API, accessToken, loadMenus, show],
 	);
 
 	const goNext = useCallback(() => {

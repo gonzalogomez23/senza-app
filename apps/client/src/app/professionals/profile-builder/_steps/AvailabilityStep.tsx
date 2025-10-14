@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { nextStep, toStepNumber } from "../_utils/steps";
 import { AvailabilityCalendar } from "../../../../components/AvailabilityCalendar";
+import { useToast } from "../../../../components/ToastProvider";
+import { normalizeApiError } from "../../../../lib/apiError";
 
 type AvRow = { date: string; isAvailable: boolean; notes?: string | null };
 
@@ -29,10 +31,11 @@ export default function AvailabilityStep({ accessToken }: Props) {
 	const router = useRouter();
 	const params = useSearchParams();
 	const step = toStepNumber(params.get("step"));
-
 	const now = useMemo(() => new Date(), []);
 	const [year, setYear] = useState(now.getUTCFullYear());
 	const [month, setMonth] = useState(now.getUTCMonth());
+
+	const { show } = useToast();
 
 	const { first, last } = useMemo(() => monthBounds(year, month), [year, month]);
 
@@ -59,10 +62,11 @@ export default function AvailabilityStep({ accessToken }: Props) {
 		} catch (e: any) {
 			setErr(e?.message || "Failed to load availability");
 			setAvailable(new Set());
+			show({ variant: "error", title: "Availability", message: normalizeApiError(e) });
 		} finally {
 			setLoading(false);
 		}
-	}, [accessToken, first, last]);
+	}, [accessToken, first, last, show]);
 
 	useEffect(() => {
 		load();
@@ -92,13 +96,14 @@ export default function AvailabilityStep({ accessToken }: Props) {
 							else rb.delete(iso);
 							return rb;
 						});
+						show({ variant: "error", message: "Could not update that day." });
 					}
 				})();
 
 				return next;
 			});
 		},
-		[accessToken],
+		[accessToken, show],
 	);
 
 	const prevMonth = useCallback(() => {

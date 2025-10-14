@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toStepNumber, nextStep } from "../_utils/steps";
+import { useToast } from "../../../../components/ToastProvider";
+import { normalizeApiError } from "../../../../lib/apiError";
 
 const schema = z.object({
 	displayName: z.string().min(2, "Name too short").max(60, "Name too long"),
@@ -36,6 +38,7 @@ export default function ProfileMetaStep({ accessToken, me, profile, apiBase }: P
 	const router = useRouter();
 	const params = useSearchParams();
 	const step = toStepNumber(params.get("step"));
+	const { show } = useToast();
 
 	const API = `${apiBase ?? process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001"}/api`;
 
@@ -102,11 +105,11 @@ export default function ProfileMetaStep({ accessToken, me, profile, apiBase }: P
 			}
 		} catch {
 			setSlugAvailable(null);
-			setErrors((e) => ({ ...e, slug: "Could not check slug" }));
+			show({ variant: "error", title: "Slug check failed", message: "Could not check slug" });
 		} finally {
 			setChecking(false);
 		}
-	}, [API, accessToken, form.slug]);
+	}, [API, accessToken, form.slug, show]);
 
 	const onSave = useCallback(async () => {
 		setErrors({});
@@ -148,14 +151,15 @@ export default function ProfileMetaStep({ accessToken, me, profile, apiBase }: P
 			}
 
 			setDirty(false);
+			show({ variant: "success", message: "Profile saved" });
 			const next = nextStep(step);
 			router.push(`/professionals/profile-builder?step=${next}`);
 		} catch (e: any) {
-			setErrors((prev) => ({ ...prev, form: e?.message || "Save failed" }));
+			show({ variant: "error", title: "Save failed", message: normalizeApiError(e) });
 		} finally {
 			setSaving(false);
 		}
-	}, [API, accessToken, form, profile?.publicSlug, router, step]);
+	}, [API, accessToken, form, profile?.publicSlug, router, step, show]);
 
 	return (
 		<section className="space-y-5">

@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { nextStep, toStepNumber } from "../_utils/steps";
+import { useToast } from "../../../../components/ToastProvider";
+import { normalizeApiError } from "../../../../lib/apiError";
 
 type Cuisine = { slug: string; label: string };
 
@@ -15,6 +17,8 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 	const router = useRouter();
 	const params = useSearchParams();
 	const step = toStepNumber(params.get("step"));
+
+	const { show } = useToast();
 
 	const API = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001") + "/api";
 
@@ -52,10 +56,11 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 			setAll(data);
 		} catch (e: any) {
 			setError(e?.message || "Failed to load cuisines");
+			show({ variant: "error", title: "Load cuisines failed", message: normalizeApiError(e) });
 		} finally {
 			setLoading(false);
 		}
-	}, [API, accessToken]);
+	}, [API, accessToken, show]);
 
 	useEffect(() => {
 		loadCuisines();
@@ -69,6 +74,7 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 		setError(null);
 		if (selected.length < 1) {
 			setError("Please choose at least one cuisine.");
+			show({ variant: "warning", message: "Please choose at least one cuisine." });
 			return;
 		}
 		setSaving(true);
@@ -82,14 +88,16 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 				const payload = await res.json().catch(() => ({}));
 				throw new Error(payload?.message || "Failed to save cuisines");
 			}
+			show({ variant: "success", message: "Cuisines saved" });
 			const next = nextStep(step);
 			router.push(`/professionals/profile-builder?step=${next}`);
 		} catch (e: any) {
 			setError(e?.message || "Failed to save cuisines");
+			show({ variant: "error", title: "Save cuisines failed", message: normalizeApiError(e) });
 		} finally {
 			setSaving(false);
 		}
-	}, [API, accessToken, selected, router, step]);
+	}, [API, accessToken, selected, router, step, show]);
 
 	const selectAll = useCallback(() => {
 		setSelected(all.map((c) => c.slug));

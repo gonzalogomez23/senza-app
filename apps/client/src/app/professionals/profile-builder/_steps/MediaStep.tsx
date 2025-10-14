@@ -5,6 +5,8 @@ import { supabase } from "../../../../lib/supabase/client";
 import { photoPath, thumbPath, videoPath } from "../../../../lib/storagePaths";
 import { uploadImage, uploadThumb, uploadVideo } from "../../../../lib/upload";
 import { grabVideoFrame } from "../../../../lib/videoThumb";
+import { useToast } from "../../../../components/ToastProvider";
+import { normalizeApiError } from "../../../../lib/apiError";
 
 type Props = {
 	accessToken: string;
@@ -21,6 +23,8 @@ export default function MediaStep({ accessToken, profile }: Props) {
 	const [videoPreviewUrl, setVideoPreviewUrl] = useState<string | null>(null);
 	const [videoError, setVideoError] = useState<string | null>(null);
 	const [savingVideo, setSavingVideo] = useState(false);
+
+	const { show } = useToast();
 
 	useEffect(() => {
 		let mounted = true;
@@ -77,14 +81,16 @@ export default function MediaStep({ accessToken, profile }: Props) {
 				throw new Error(payload?.message || "Failed to save photo");
 			}
 
+			show({ variant: "success", message: "Photo saved" });
 			setPhotoFile(null);
 			setPhotoPreview(null);
 		} catch (e: any) {
 			setError(e?.message || "Upload failed");
+			show({ variant: "error", title: "Photo upload failed", message: normalizeApiError(e) });
 		} finally {
 			setSaving(false);
 		}
-	}, [accessToken, photoFile, uid]);
+	}, [accessToken, photoFile, uid, show]);
 
 	const onPickVideo = useCallback((file?: File | null) => {
 		setVideoError(null);
@@ -134,14 +140,16 @@ export default function MediaStep({ accessToken, profile }: Props) {
 				throw new Error(payload?.message || "Failed to save video");
 			}
 
+			show({ variant: "success", message: "Video saved" });
 			setVideoFile(null);
 			setVideoPreviewUrl(null);
 		} catch (e: any) {
 			setVideoError(e?.message || "Upload failed");
+			show({ variant: "error", title: "Video upload failed", message: normalizeApiError(e) });
 		} finally {
 			setSavingVideo(false);
 		}
-	}, [accessToken, uid, videoFile]);
+	}, [accessToken, uid, videoFile, show]);
 
 	return (
 		<section className="space-y-4">
