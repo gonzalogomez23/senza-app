@@ -14,7 +14,7 @@ type PublicProfile = {
 };
 
 async function getProfile(slug: string): Promise<PublicProfile> {
-	return api(`/api/profiles/${slug}`, {
+	return api(`/profiles/${slug}`, "token", {
 		next: { revalidate: 60 },
 	});
 }
