@@ -21,11 +21,7 @@ export async function uploadImage(file: File, path: string) {
 	return { key: path };
 }
 
-export async function uploadVideo(
-	file: File,
-	path: string,
-	onProgress?: (p: number) => void,
-) {
+export async function uploadVideo(file: File, path: string, onProgress?: (p: number) => void) {
 	if (!file.type.startsWith("video/")) throw new Error("Invalid video type");
 	if (file.size > 200 * 1024 * 1024) throw new Error("Video too large (max 200MB)");
 

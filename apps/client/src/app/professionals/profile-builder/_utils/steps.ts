@@ -1,4 +1,11 @@
-export const PROFILE_STEPS = ["Profile", "Cuisines", "Menus", "Availability", "Review"] as const;
+export const PROFILE_STEPS = [
+	"Profile",
+	"Media",
+	"Cuisines",
+	"Menus",
+	"Availability",
+	"Review",
+] as const;
 
 export const TOTAL_STEPS = PROFILE_STEPS.length;
 
