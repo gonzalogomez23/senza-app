@@ -27,10 +27,10 @@ export default async function DashboardPage() {
 			<p className="mt-1 text-sm opacity-75">Onboarding {checklist.percent}% complete</p>
 
 			<div className="mt-6 space-y-3">
-				{steps.map((s) => (
+				{steps.map((s, index) => (
 					<a
 						key={s.key}
-						href="/chef/profile-builder"
+						href={`/professionals/profile-builder?step=${index}`}
 						className="block rounded-lg border p-4 hover:bg-muted/30"
 					>
 						<div className="flex items-center justify-between">
