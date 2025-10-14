@@ -79,7 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd()) }}
 				/>
 			</head>
-			<body className="min-h-screen">{children}</body>
+			<body className="min-h-screen bg-background text-foreground">{children}</body>
 		</html>
 	);
 }
