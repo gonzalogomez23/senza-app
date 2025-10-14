@@ -83,7 +83,7 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 				throw new Error(payload?.message || "Failed to save cuisines");
 			}
 			const next = nextStep(step);
-			router.push(`/chef/profile-builder?step=${next}`);
+			router.push(`/professionals/profile-builder?step=${next}`);
 		} catch (e: any) {
 			setError(e?.message || "Failed to save cuisines");
 		} finally {
