@@ -6,9 +6,9 @@ const supabase = createClient(
 	{ auth: { persistSession: true, autoRefreshToken: true } },
 );
 
-const BUCKET = "chef-assets";
+const BUCKET = "dev-assets";
 
-export async function uploadImage(uid: string, file: File, path: string) {
+export async function uploadImage(file: File, path: string) {
 	if (!file.type.startsWith("image/")) throw new Error("Invalid image type");
 	if (file.size > 10 * 1024 * 1024) throw new Error("Image too large (max 10MB)");
 
@@ -21,12 +21,7 @@ export async function uploadImage(uid: string, file: File, path: string) {
 	return { key: path };
 }
 
-export async function uploadVideo(
-	uid: string,
-	file: File,
-	path: string,
-	onProgress?: (p: number) => void,
-) {
+export async function uploadVideo(file: File, path: string, onProgress?: (p: number) => void) {
 	if (!file.type.startsWith("video/")) throw new Error("Invalid video type");
 	if (file.size > 200 * 1024 * 1024) throw new Error("Video too large (max 200MB)");
 
@@ -40,8 +35,12 @@ export async function uploadVideo(
 	return { key: path };
 }
 
-export async function createSignedUrl(key: string, expiresInSec = 60 * 60) {
-	const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(key, expiresInSec);
+export async function uploadThumb(blob: Blob, path: string) {
+	const { error } = await supabase.storage.from(BUCKET).upload(path, blob, {
+		cacheControl: "3600",
+		upsert: true,
+		contentType: "image/jpeg",
+	});
 	if (error) throw error;
-	return data.signedUrl;
+	return { key: path };
 }

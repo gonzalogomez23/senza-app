@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ToastProvider } from "../components/ToastProvider";
 import { APP } from "./seo.config";
 
 export const metadata: Metadata = {
@@ -79,7 +80,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd()) }}
 				/>
 			</head>
-			<body className="min-h-screen bg-background text-foreground">{children}</body>
+			<body className="min-h-screen bg-background text-foreground">
+				<ToastProvider>{children}</ToastProvider>
+			</body>
 		</html>
 	);
 }

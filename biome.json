@@ -20,7 +20,9 @@
 			},
 			"a11y": {
 				"noSvgWithoutTitle": "off",
-				"useValidAnchor": "off"
+				"useValidAnchor": "off",
+				"useMediaCaption": "off",
+				"useSemanticElements": "warn"
 			},
 			"correctness": {
 				"useUniqueElementIds": "off"
