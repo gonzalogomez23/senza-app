@@ -7,7 +7,7 @@ import { Stepper } from "../../../components/Stepper";
 import AvailabilityStep from "./_steps/AvailabilityStep";
 import CuisinesStep from "./_steps/CuisinesStep";
 import MenusStep from "./_steps/MenusStep";
-import ProfileStep from "./_steps/ProfileStep";
+import ProfileMetaStep from "./_steps/ProfileMetaStep";
 import ReviewStep from "./_steps/ReviewStep";
 import { toStepNumber, PROFILE_STEPS } from "./_utils/steps";
 
@@ -30,7 +30,7 @@ export default async function ProfileBuilderPage({ searchParams }: Props) {
 			</header>
 			<section className="rounded-xl border p-4">
 				<h2 className="text-lg font-medium">{PROFILE_STEPS[step]}</h2>
-				{step === 0 && <ProfileStep accessToken={accessToken} me={me} profile={profile} />}
+				{step === 0 && <ProfileMetaStep accessToken={accessToken} me={me} profile={profile} />}
 				{step === 1 && <CuisinesStep accessToken={accessToken} profile={profile} />}
 				{step === 2 && <MenusStep accessToken={accessToken} profile={profile} />}
 				{step === 3 && <AvailabilityStep accessToken={accessToken} profile={profile} />}
