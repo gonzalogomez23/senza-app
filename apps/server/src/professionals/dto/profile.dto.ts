@@ -16,17 +16,26 @@ export class UpdateProfileDto {
 
 	@ApiPropertyOptional()
 	@IsOptional()
-	@IsUrl()
+	@IsUrl({
+		require_tld: false,
+		protocols: ["http", "https", "storage"],
+	})
 	photoUrl?: string;
 
 	@ApiPropertyOptional()
 	@IsOptional()
-	@IsUrl()
+	@IsUrl({
+		require_tld: false,
+		protocols: ["http", "https", "storage"],
+	})
 	introVideoUrl?: string;
 
 	@ApiPropertyOptional()
 	@IsOptional()
-	@IsUrl()
+	@IsUrl({
+		require_tld: false,
+		protocols: ["http", "https", "storage"],
+	})
 	videoThumbUrl?: string;
 
 	@ApiPropertyOptional({ example: 2000 })

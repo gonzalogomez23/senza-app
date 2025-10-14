@@ -52,9 +52,9 @@ export class ProfessionalsService {
 
 		return {
 			...profile,
-			signedPhotoUrl,
-			signedIntroVideoUrl,
-			signedVideoThumbUrl,
+			photoUrl: signedPhotoUrl,
+			introVideoUrl: signedIntroVideoUrl,
+			videoThumbUrl: signedVideoThumbUrl,
 		};
 	}
 
