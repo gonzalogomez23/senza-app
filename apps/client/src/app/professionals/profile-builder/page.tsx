@@ -1,33 +1,41 @@
+export const dynamic = "force-dynamic";
+
 import { redirect } from "next/navigation";
-import { requireSession } from "../../../lib/auth";
 import { api } from "../../../lib/api";
+import { requireSession } from "../../../lib/auth";
 import { Stepper } from "../../../components/Stepper";
-import ProfileStep from "./_steps/ProfileStep";
+import AvailabilityStep from "./_steps/AvailabilityStep";
 import CuisinesStep from "./_steps/CuisinesStep";
 import MenusStep from "./_steps/MenusStep";
-import AvailabilityStep from "./_steps/AvailabilityStep";
+import ProfileStep from "./_steps/ProfileStep";
 import ReviewStep from "./_steps/ReviewStep";
+import { toStepNumber, PROFILE_STEPS } from "./_utils/steps";
 
-export default async function ProfileBuilderPage({
-	searchParams,
-}: {
-	searchParams?: { step?: string };
-}) {
-	const { accessToken } = await requireSession();
-	if (!accessToken) redirect("/auth/signin");
+type Props = { searchParams?: { step?: string } };
 
-	const stepIdx = Number(searchParams?.step ?? 0);
+export default async function ProfileBuilderPage({ searchParams }: Props) {
+	const { session, accessToken } = await requireSession();
+	if (!session) redirect("/auth/signin");
+
+	const step = toStepNumber(searchParams?.step);
+
 	const me = await api("/auth/me", accessToken);
 	const profile = await api("/professionals/profile", accessToken);
 
 	return (
 		<main className="mx-auto max-w-4xl p-6 space-y-6">
-			<Stepper step={stepIdx} />
-			{stepIdx === 0 && <ProfileStep accessToken={accessToken} me={me} profile={profile} />}
-			{stepIdx === 1 && <CuisinesStep accessToken={accessToken} profile={profile} />}
-			{stepIdx === 2 && <MenusStep accessToken={accessToken} profile={profile} />}
-			{stepIdx === 3 && <AvailabilityStep accessToken={accessToken} profile={profile} />}
-			{stepIdx === 4 && <ReviewStep accessToken={accessToken} profile={profile} />}
+			<header className="space-y-2">
+				<h1 className="text-2xl font-semibold">Profile Builder</h1>
+				<Stepper />
+			</header>
+			<section className="rounded-xl border p-4">
+				<h2 className="text-lg font-medium">{PROFILE_STEPS[step]}</h2>
+				{step === 0 && <ProfileStep accessToken={accessToken} me={me} profile={profile} />}
+				{step === 1 && <CuisinesStep accessToken={accessToken} profile={profile} />}
+				{step === 2 && <MenusStep accessToken={accessToken} profile={profile} />}
+				{step === 3 && <AvailabilityStep accessToken={accessToken} profile={profile} />}
+				{step === 4 && <ReviewStep accessToken={accessToken} profile={profile} />}
+			</section>
 		</main>
 	);
 }
