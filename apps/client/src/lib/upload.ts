@@ -6,9 +6,9 @@ const supabase = createClient(
 	{ auth: { persistSession: true, autoRefreshToken: true } },
 );
 
-const BUCKET = "chef-assets";
+const BUCKET = "dev-assets";
 
-export async function uploadImage(uid: string, file: File, path: string) {
+export async function uploadImage(file: File, path: string) {
 	if (!file.type.startsWith("image/")) throw new Error("Invalid image type");
 	if (file.size > 10 * 1024 * 1024) throw new Error("Image too large (max 10MB)");
 
@@ -22,7 +22,6 @@ export async function uploadImage(uid: string, file: File, path: string) {
 }
 
 export async function uploadVideo(
-	uid: string,
 	file: File,
 	path: string,
 	onProgress?: (p: number) => void,

@@ -35,6 +35,6 @@ export async function grabVideoFrame(fileOrUrl: File | string, atSeconds = 1): P
 			);
 		};
 
-		video.onerror = (e) => reject(new Error("Video load error"));
+		video.onerror = (_e) => reject(new Error("Video load error"));
 	});
 }
