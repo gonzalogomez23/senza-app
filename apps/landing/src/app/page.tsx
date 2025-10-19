@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
+import Header from "./Header";
+import Hero from "./Hero";
+import Events from "./Events";
+import HowItWorks from "./HowItWorks";
+import Features from "./Features";
+import Waitlist from "./Waitlist";
 
 export const metadata: Metadata = {
 	title: "Senza - Landing",
@@ -9,9 +15,17 @@ export const metadata: Metadata = {
 
 export default function Home() {
 	return (
-		<main style={{ padding: 24 }}>
-			<h1>Senza - Landing Page</h1>
-			<p>Crafted meals, on demand.</p>
-		</main>
+		<>
+			<Header className="relative z-20" />
+			<main className="grow relative z-10 overflow-hidden">
+				<div className="w-full">
+					<Hero />
+					<Events />
+					<HowItWorks />
+					<Features />
+					<Waitlist />
+				</div>
+			</main>
+		</>
 	);
 }

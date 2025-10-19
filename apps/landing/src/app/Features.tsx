@@ -1,0 +1,82 @@
+import { UserCheckIcon, CalendarIcon, ChatIcon, MoneyLockIcon } from "@landing/icons";
+
+const Features = () => {
+	const features = [
+		{
+			title: "Perfiles verificados",
+			text: "Solo trabajamos con expertos evaluados y de confianza.",
+			icon: UserCheckIcon,
+		},
+		{
+			title: "Sistema de reservas integrado",
+			text: "Encuentra, agenda y disfruta, todo desde un mismo lugar.",
+			icon: CalendarIcon,
+		},
+		{
+			title: "Comunicación directa",
+			text: "Define cada detalle con el profesional desde tu panel privado.",
+			icon: ChatIcon,
+		},
+		{
+			title: "Pagos seguros",
+			text: "Tu reserva está protegida hasta que el servicio se completa.",
+			icon: MoneyLockIcon,
+		},
+	];
+
+	return (
+		<section className="flex flex-col items-center gap-8 px-6 sm:px-20 py-20">
+			<div className="flex flex-col items-center gap-6">
+				<h2 className="text-2xl sm:text-4xl text-center font-semibold">¿Qué incluye Senza?</h2>
+				<p className="max-w-xl text-lg sm:text-xl text-gray-600 text-center mb-4">
+					Senza te conecta con profesionales de la hospitalidad para crear experiencias a medida,
+					sin complicaciones.
+				</p>
+			</div>
+
+			<div className="relative py-8">
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:px-24 mb-12">
+					{features.map((feature, i) => {
+						const Icon = feature.icon;
+						return (
+							<div key={i} className="flex items-start gap-4 rounded-2xl bg-white shadow-md p-6">
+								<div className="flex-shrink-0">
+									<Icon className="text-primary w-8" />
+								</div>
+								<div>
+									<h3 className="text-lg font-semibold text-gray-900">{feature.title}</h3>
+									<p className="text-gray-600 text-sm mt-1">{feature.text}</p>
+								</div>
+							</div>
+						);
+					})}
+				</div>
+				<p className="font-serif text-center text-2xl lg:text-3xl">...y mucho más</p>
+				<svg
+					className="w-auto h-full absolute left-0 top-0"
+					viewBox="0 0 41 425"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M41 423.735C18.9086 423.735 1 405.827 1 383.735V41C1 18.9086 18.9086 1 41 1"
+						stroke="#741A28"
+					/>
+				</svg>
+				<svg
+					className="w-auto h-full absolute right-0 top-0 -scale-x-100"
+					viewBox="0 0 41 425"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M41 423.735C18.9086 423.735 1 405.827 1 383.735V41C1 18.9086 18.9086 1 41 1"
+						stroke="#741A28"
+					/>
+				</svg>
+			</div>
+		</section>
+	);
+};
+
+export default Features;
