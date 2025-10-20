@@ -5,6 +5,7 @@ import Events from "./Events";
 import HowItWorks from "./HowItWorks";
 import Features from "./Features";
 import Waitlist from "./Waitlist";
+import Footer from "./Footer";
 
 export const metadata: Metadata = {
 	title: "Senza - Landing",
@@ -26,6 +27,7 @@ export default function Home() {
 					<Waitlist />
 				</div>
 			</main>
+			<Footer />
 		</>
 	);
 }

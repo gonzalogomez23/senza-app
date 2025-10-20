@@ -25,17 +25,17 @@ const Features = () => {
 	];
 
 	return (
-		<section className="flex flex-col items-center gap-8 px-6 sm:px-20 py-20">
-			<div className="flex flex-col items-center gap-6">
-				<h2 className="text-2xl sm:text-4xl text-center font-semibold">¿Qué incluye Senza?</h2>
-				<p className="max-w-xl text-lg sm:text-xl text-gray-600 text-center mb-4">
-					Senza te conecta con profesionales de la hospitalidad para crear experiencias a medida,
+		<section className="flex flex-col items-center gap-4 lg:gap-8 section-landing pb-12 lg:pb-28">
+			<div className="max-w-xl flex flex-col lg:items-center gap-3 lg:gap-6">
+				<h2 className="text-2xl sm:text-4xl font-semibold">¿Qué incluye Senza?</h2>
+				<p className="text-pretty text-md sm:text-xl text-gray-600 lg:text-center mb-0 lg:mb-4">
+					Senza te conecta con chefs profesionales para crear experiencias a medida,
 					sin complicaciones.
 				</p>
 			</div>
 
-			<div className="relative py-8">
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:px-24 mb-12">
+			<div className="relative lg:py-8">
+				<div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-6 lg:px-24 mb-6 lg:mb-12">
 					{features.map((feature, i) => {
 						const Icon = feature.icon;
 						return (
@@ -53,7 +53,7 @@ const Features = () => {
 				</div>
 				<p className="font-serif text-center text-2xl lg:text-3xl">...y mucho más</p>
 				<svg
-					className="w-auto h-full absolute left-0 top-0"
+					className="hidden lg:block w-auto h-full absolute left-0 top-0"
 					viewBox="0 0 41 425"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"
@@ -64,7 +64,7 @@ const Features = () => {
 					/>
 				</svg>
 				<svg
-					className="w-auto h-full absolute right-0 top-0 -scale-x-100"
+					className="hidden lg:block w-auto h-full absolute right-0 top-0 -scale-x-100"
 					viewBox="0 0 41 425"
 					fill="none"
 					xmlns="http://www.w3.org/2000/svg"

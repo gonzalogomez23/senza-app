@@ -41,13 +41,13 @@ const items: Card[] = [
 
 export default function Events() {
 	return (
-		<section className="mx-auto w-full px-6 sm:px-20 py-12">
+		<section className="section-landing">
 			<div className="relative w-fit">
-				<h2 className="text-2xl sm:text-4xl font-semibold">La experiencia perfecta</h2>
+				<h2 className="text-2xl sm:text-3xl font-semibold">La experiencia perfecta</h2>
 				<div className="absolute -right-2 bottom-0 w-screen h-px flex-1 bg-primary translate-x-full -translate-y-1" />
 			</div>
 
-			<div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-12">
+			<div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-8 lg:py-12">
 				{items.map((item, i) => (
 					<article key={i} className="relative rounded-3xl overflow-hidden shadow-sm aspect-video">
 						<Image
