@@ -51,7 +51,7 @@ const Features = () => {
 						);
 					})}
 				</div>
-				<p className="font-serif text-center text-2xl lg:text-3xl">...y mucho más</p>
+				<p className="font-serif text-center text-2xl lg:text-4xl">...y mucho más</p>
 				<svg
 					className="hidden lg:block w-auto h-full absolute left-0 top-0"
 					viewBox="0 0 41 425"

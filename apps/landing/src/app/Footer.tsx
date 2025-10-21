@@ -8,9 +8,11 @@ const Footer = () => {
     <footer className="bg-foreground text-white">
       <div className="section-landing py-6">
         <div className="flex flex-col items-center gap-6">
-            <div className="flex items-center gap-12 lg:gap-24 pt-8 pb-16">
+            <div className="flex items-center gap-12 lg:gap-20 pt-8 pb-16">
                 <InstagramIcon className="w-6 h-6"  />
+                <div className="w-24 h-px bg-white/50 hidden lg:block"></div>
                 <SenzaBoxIcon className="w-20" />
+                <div className="w-24 h-px bg-white/50 hidden lg:block"></div>
                 <TiktokIcon className="w-6 h-6" />
             </div>
         </div>

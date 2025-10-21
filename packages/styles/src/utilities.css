@@ -3,5 +3,5 @@
 }
 
 @utility section-landing {
-	@apply w-full max-w-[1440px] mx-auto  px-6 sm:px-20 py-8 lg:py-12;
+	@apply w-full max-w-[1440px] mx-auto  px-6 sm:px-20 py-12 lg:py-20;
 }

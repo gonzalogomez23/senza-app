@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function Hero() {
 	return (
-		<section className="relative flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-20 section-landing">
+		<section className="relative flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-20 section-landing lg:pt-14 lg:pb-10">
 			<div className="flex flex-col items-start max-w-2xl gap-5 lg:pb-24">
 				<span className="text-sm font-semibold tracking-wide bg-accent text-primary px-3 py-1 rounded-md w-fit">
 					Lleva la alta gastronomía a tu espacio
@@ -20,14 +20,14 @@ export default function Hero() {
 					disfruta de una experiencia premium de principio a fin.
 				</p>
 
-				<Button className="cursor-pointer my-2">Apúntate a la waitlist</Button>
+				<Button className="cursor-pointer my-2 lg:mb-0">Apúntate a la waitlist</Button>
 				<div className="w-full flex flex-col lg:flex-row items-start justify-end gap-4 lg:gap-6">
 					<Image
 						src="/vector/arrow-apuntate.svg"
 						alt="arrow"
 						width={0}
 						height={0}
-						className="w-10 lg:w-16 h-auto rotate-[60deg]"
+						className="w-10 lg:w-16 h-auto rotate-[60deg] lg:rotate-0"
 					/>
 					<p className="text-pretty text-primary font-handwritten text-2xl lg:text-3xl ps-6 lg:ps-0">
 						Únete a la lista de espera y te avisaremos <br className="hidden lg:block"/>cuando Senza esté disponible
