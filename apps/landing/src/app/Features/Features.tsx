@@ -1,4 +1,6 @@
 import { UserCheckIcon, CalendarIcon, ChatIcon, MoneyLockIcon } from "@landing/icons";
+import AnimatedFeatureCard from "./AnimatedFeatureCard";
+import AnimatedSvgDecoration from "./AnimatedSvgDecoration";
 
 const Features = () => {
 	const features = [
@@ -39,7 +41,7 @@ const Features = () => {
 					{features.map((feature, i) => {
 						const Icon = feature.icon;
 						return (
-							<div key={i} className="flex items-start gap-4 rounded-2xl bg-white shadow-md p-6">
+							<AnimatedFeatureCard key={i} className="flex items-start gap-4 rounded-2xl bg-white shadow-md p-6">
 								<div className="flex-shrink-0">
 									<Icon className="text-primary w-8" />
 								</div>
@@ -47,33 +49,13 @@ const Features = () => {
 									<h3 className="text-lg font-semibold text-gray-900">{feature.title}</h3>
 									<p className="text-gray-600 text-sm mt-1">{feature.text}</p>
 								</div>
-							</div>
+							</AnimatedFeatureCard>
 						);
 					})}
 				</div>
 				<p className="font-serif text-center text-2xl lg:text-4xl">...y mucho más</p>
-				<svg
-					className="hidden lg:block w-auto h-full absolute left-0 top-0"
-					viewBox="0 0 41 425"
-					fill="none"
-					xmlns="http://www.w3.org/2000/svg"
-				>
-					<path
-						d="M41 423.735C18.9086 423.735 1 405.827 1 383.735V41C1 18.9086 18.9086 1 41 1"
-						stroke="#741A28"
-					/>
-				</svg>
-				<svg
-					className="hidden lg:block w-auto h-full absolute right-0 top-0 -scale-x-100"
-					viewBox="0 0 41 425"
-					fill="none"
-					xmlns="http://www.w3.org/2000/svg"
-				>
-					<path
-						d="M41 423.735C18.9086 423.735 1 405.827 1 383.735V41C1 18.9086 18.9086 1 41 1"
-						stroke="#741A28"
-					/>
-				</svg>
+				<AnimatedSvgDecoration className="hidden lg:block w-auto h-full absolute left-0 top-0" />
+				<AnimatedSvgDecoration className="hidden lg:block w-auto h-full absolute right-0 top-0 -scale-x-100" />
 			</div>
 		</section>
 	);

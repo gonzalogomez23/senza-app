@@ -1,5 +1,6 @@
 import EventsSlider from "./EventsSlider";
 import { EmblaOptionsType } from 'embla-carousel'
+import AnimatedLine from "./AnimatedLine";
 
 type Card = {
 	title: string;
@@ -55,7 +56,10 @@ export default function Events() {
 		<section className="section-landing">
 			<div className="relative w-fit">
 				<h2 className="text-2xl sm:text-3xl font-semibold">La experiencia perfecta</h2>
-				<div className="absolute -right-2 bottom-0 w-screen h-px flex-1 bg-primary translate-x-full -translate-y-1" />
+				<AnimatedLine
+					className="absolute -right-2 w-screen bottom-0 h-2 border-b-2 border-primary flex-1 translate-x-full -translate-y-1 origin-left"
+					initialScale={0.2}
+				/>
 			</div>
 			<div className="pt-12 pb-6 lg:pt-16 lg:pb-4">
 				<EventsSlider  slides={SLIDES} options={OPTIONS} />
@@ -63,7 +67,10 @@ export default function Events() {
 
 			<div className="relative w-fit ms-auto">
 				<h2 className="text-2xl sm:text-3xl font-semibold">para cualquier evento.</h2>
-				<div className="absolute -left-2 bottom-0 w-screen h-px flex-1 bg-primary -translate-x-full -translate-y-1" />
+				<AnimatedLine
+					className="absolute -left-2 bottom-0 w-screen h-2 border-b-2 border-primary flex-1 -translate-x-full -translate-y-1 origin-left"
+					initialScale={0.6}
+				/>
 			</div>
 		</section>
 	);

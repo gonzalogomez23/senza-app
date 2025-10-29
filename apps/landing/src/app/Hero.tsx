@@ -1,5 +1,6 @@
 import { Button } from "@ui/index";
 import Image from "next/image";
+import AnimatedHeroImage from "./Hero/AnimatedHeroImage";
 
 export default function Hero() {
 	return (
@@ -36,13 +37,12 @@ export default function Hero() {
 			</div>
 
 			<div className="relative w-full max-w-md lg:max-w-md flex justify-center">
-				<Image
+				<AnimatedHeroImage
 					src="/images/hero.png"
 					alt="Profesionales gastronómicos"
 					width={766}
 					height={1013}
 					className=""
-					priority
 				/>
 			</div>
 		</section>

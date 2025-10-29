@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CutleriesIcon, MagnifyingIcon, SwitchesIcon } from "@landing/icons";
+import AnimatedStep from "./AnimatedStep";
 
 const steps = [
 	{
@@ -42,10 +43,14 @@ export default function HowItWorks() {
 						Así funcionará Senza...
 					</p>
 				</div>
-				{steps.map((step) => {
+				{steps.map((step, index) => {
 					const Icon = step.icon;
 					return (
-						<div key={step.number} className={`relative z-10 w-full flex ${step.justify}`}>
+						<AnimatedStep
+							key={step.number}
+							delay={index * 0.1 + 0.3}
+							className={`relative z-10 w-full flex ${step.justify}`}
+						>
 							<article className="w-full lg:w-3/4 max-w-xl relative flex items-start justify-center bg-white rounded-2xl py-4 px-8 shadow-md gap-4 lg:gap-8">
 								<span className="font-serif text-4xl lg:text-6xl text-primary">{step.number}</span>
 								<p className="text-md lg:text-xl relative z-10">
@@ -53,7 +58,7 @@ export default function HowItWorks() {
 								</p>
 								<Icon className="text-accent w-14 h-14 absolute right-4 bottom-0 z-0" />
 							</article>
-						</div>
+						</AnimatedStep>
 					);
 				})}
 				<Image

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Header from "./Header";
 import Hero from "./Hero";
 import Events from "./eventsSection/Events";
-import HowItWorks from "./HowItWorks";
-import Features from "./Features";
+import HowItWorks from "./HowItWorks/HowItWorks";
+import Features from "./Features/Features";
 import Waitlist from "./Waitlist";
 import Footer from "./Footer";
 
