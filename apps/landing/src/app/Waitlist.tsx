@@ -1,21 +1,36 @@
+"use client"
+
 import { Button, Input } from "@ui/index";
 import Image from "next/image";
+import { motion } from "motion/react";
 
 export default function Waitlist() {
 	return (
 		<div className="relative w-full">
 			<section className="min-h-[500px] lg:min-h-[600px] relative z-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20 section-landing py-12">
 				<div className="h-full flex flex-col items-start justify-center max-w-2xl gap-6 pb-24">
-					<h2 className="text-2xl lg:text-4xl font-semibold text-white leading-tight">
+					<motion.h2 
+						className="text-2xl lg:text-4xl font-semibold text-white leading-tight"
+						initial={{ opacity: 0, y: 20 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true, amount: 0.5 }}
+						transition={{ duration: 0.5, delay: 0.1 }}
+					>
 						Senza está en camino
-					</h2>
+					</motion.h2>
 
-					<p className="text-md sm:text-xl text-white leading-relaxed">
+					<motion.p 
+						className="text-md sm:text-xl text-white leading-relaxed"
+						initial={{ opacity: 0, y: 20 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true, amount: 0.5 }}
+						transition={{ duration: 0.5, delay: 0.2 }}
+					>
 						Senza está a punto de llegar.
 						<br />
 						Estamos preparando una nueva forma de vivir la hospitalidad privada. Únete a nuestra
 						lista para ser de los primeros en descubrirla.
-					</p>
+					</motion.p>
 
 					<div className="flex w-full max-w-sm items-center gap-2 pt-4">
 						<Input

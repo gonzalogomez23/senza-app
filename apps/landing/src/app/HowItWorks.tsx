@@ -1,6 +1,8 @@
+"use client"
+
 import Image from "next/image";
 import { CutleriesIcon, MagnifyingIcon, SwitchesIcon } from "@landing/icons";
-import AnimatedStep from "./AnimatedStep";
+import { motion } from "motion/react";
 
 const steps = [
 	{
@@ -25,30 +27,54 @@ const steps = [
 
 export default function HowItWorks() {
 	return (
-		<section className="flex flex-col-reverse xl:flex-row items-start justify-between gap-12 lg:gap-28 section-landing">
+		<section className="flex flex-col-reverse xl:flex-row items-start xl:items-center justify-between gap-12 lg:gap-28 section-landing">
 			<div className="relative w-full max-w-sm mx-auto flex justify-center px-10 lg:px-0">
-				<Image
-					src="/images/how-it-works.png"
-					alt="Chef preparing a dish"
-					width={500}
-					height={500}
-					className="w-full h-auto transform scale-x-[-1] -rotate-6"
-					priority
-				/>
+				<motion.div
+					initial={{ opacity: 0, y: 20 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true, amount: 0.5 }}
+					transition={{ duration: 0.5, delay: 0.1 }}
+				>
+					<Image
+						src="/images/how-it-works.png"
+						alt="Chef preparing a dish"
+						width={500}
+						height={500}
+						className="w-full h-auto transform scale-x-[-1] -rotate-6"
+						priority
+					/>
+				</motion.div>
 			</div>
 			<div className="w-full flex flex-col items-start gap-6 relative lg:py-6">
 				<div className="flex flex-col items-start gap-3 lg:gap-6">
-					<h2 className="text-2xl sm:text-4xl text-center font-semibold">¿Cómo funciona?</h2>
-					<p className="text-lg sm:text-xl text-gray-600 text-center lg:mb-4">
+					<motion.h2 
+						className="text-2xl sm:text-4xl text-center font-semibold"
+						initial={{ opacity: 0, y: 20 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true, amount: 0.5 }}
+						transition={{ duration: 0.5, delay: 0.2 }}
+					>
+						¿Cómo funciona?
+					</motion.h2>
+					<motion.p 
+						className="text-lg sm:text-xl text-gray-600 text-center lg:mb-4"
+						initial={{ opacity: 0, y: 20 }}
+						whileInView={{ opacity: 1, y: 0 }}
+						viewport={{ once: true, amount: 0.5 }}
+						transition={{ duration: 0.5, delay: 0.3 }}
+					>
 						Así funcionará Senza...
-					</p>
+					</motion.p>
 				</div>
 				{steps.map((step, index) => {
 					const Icon = step.icon;
 					return (
-						<AnimatedStep
+						<motion.div
 							key={step.number}
-							delay={index * 0.1 + 0.3}
+							initial={{ opacity: 0, x: -50 }}
+							whileInView={{ opacity: 1, x: 0 }}
+							viewport={{ once: true }}
+							transition={{ duration: 0.6, delay: index * 0.1 + 0.3 }}
 							className={`relative z-10 w-full flex ${step.justify}`}
 						>
 							<article className="w-full lg:w-3/4 max-w-xl relative flex items-start justify-center bg-white rounded-2xl py-4 px-8 shadow-md gap-4 lg:gap-8">
@@ -58,7 +84,7 @@ export default function HowItWorks() {
 								</p>
 								<Icon className="text-accent w-14 h-14 absolute right-4 bottom-0 z-0" />
 							</article>
-						</AnimatedStep>
+						</motion.div>
 					);
 				})}
 				<Image

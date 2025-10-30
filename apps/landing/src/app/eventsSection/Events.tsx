@@ -1,6 +1,8 @@
+"use client"
+
 import EventsSlider from "./EventsSlider";
 import { EmblaOptionsType } from 'embla-carousel'
-import AnimatedLine from "./AnimatedLine";
+import { motion } from 'motion/react'
 
 type Card = {
 	title: string;
@@ -56,20 +58,32 @@ export default function Events() {
 		<section className="section-landing">
 			<div className="relative w-fit">
 				<h2 className="text-2xl sm:text-3xl font-semibold">La experiencia perfecta</h2>
-				<AnimatedLine
+				<motion.div
 					className="absolute -right-2 w-screen bottom-0 h-2 border-b-2 border-primary flex-1 translate-x-full -translate-y-1 origin-left"
-					initialScale={0.2}
+					initial={{ scaleX: 0.2 }}
+					whileInView={{ scaleX: 1 }}
+					viewport={{ once: true }}
+					transition={{ duration: 2 }}
 				/>
 			</div>
-			<div className="pt-12 pb-6 lg:pt-16 lg:pb-4">
+			<motion.div
+				initial={{ opacity: 0 }}
+				whileInView={{ opacity: 1 }}
+				viewport={{ once: true, amount: 0.5 }}
+				transition={{ duration: 0.6 }}
+				className="pt-12 pb-6 lg:pt-16 lg:pb-4"
+			>
 				<EventsSlider  slides={SLIDES} options={OPTIONS} />
-			</div>
+			</motion.div>
 
 			<div className="relative w-fit ms-auto">
 				<h2 className="text-2xl sm:text-3xl font-semibold">para cualquier evento.</h2>
-				<AnimatedLine
+				<motion.div
 					className="absolute -left-2 bottom-0 w-screen h-2 border-b-2 border-primary flex-1 -translate-x-full -translate-y-1 origin-left"
-					initialScale={0.6}
+					initial={{ scaleX: 0.6 }}
+					whileInView={{ scaleX: 1 }}
+					viewport={{ once: true }}
+					transition={{ duration: 2 }}
 				/>
 			</div>
 		</section>
