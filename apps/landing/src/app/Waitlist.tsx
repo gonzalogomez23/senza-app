@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Button, Input } from "@ui/index";
 import Image from "next/image";
@@ -9,7 +9,7 @@ export default function Waitlist() {
 		<div className="relative w-full">
 			<section className="min-h-[500px] lg:min-h-[600px] relative z-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20 section-landing py-12">
 				<div className="h-full flex flex-col items-start justify-center max-w-2xl gap-6 pb-24">
-					<motion.h2 
+					<motion.h2
 						className="text-2xl lg:text-4xl font-semibold text-white leading-tight"
 						initial={{ opacity: 0, y: 20 }}
 						whileInView={{ opacity: 1, y: 0 }}
@@ -19,7 +19,7 @@ export default function Waitlist() {
 						Senza está en camino
 					</motion.h2>
 
-					<motion.p 
+					<motion.p
 						className="text-md sm:text-xl text-white leading-relaxed"
 						initial={{ opacity: 0, y: 20 }}
 						whileInView={{ opacity: 1, y: 0 }}

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function Home() {
 	return (
 		<>
-			<Header/>
+			<Header />
 			<main className="grow relative z-10 overflow-hidden">
 				<div className="w-full">
 					<Hero />

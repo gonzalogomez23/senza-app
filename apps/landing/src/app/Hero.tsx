@@ -7,7 +7,7 @@ export default function Hero() {
 	return (
 		<section className="min-h-[100dvh] relative flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-20 section-landing pt-30 pb-20 lg:py-40">
 			<div className="flex flex-col items-start max-w-2xl gap-5 lg:pb-24">
-				<motion.span 
+				<motion.span
 					className="text-sm font-semibold tracking-wide bg-accent text-primary px-3 py-1 rounded-md w-fit"
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
@@ -16,7 +16,7 @@ export default function Hero() {
 					Lleva la alta gastronomía a tu espacio
 				</motion.span>
 
-				<motion.h1 
+				<motion.h1
 					className="text-2xl lg:text-4xl font-semibold leading-tight"
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
@@ -27,7 +27,7 @@ export default function Hero() {
 					<span className="text-primary">estés donde estés.</span>
 				</motion.h1>
 
-				<motion.p 
+				<motion.p
 					className="text-lg text-gray-600 leading-relaxed"
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
@@ -44,7 +44,7 @@ export default function Hero() {
 				>
 					<Button className="cursor-pointer my-2 lg:mb-0">Apúntate a la waitlist</Button>
 				</motion.div>
-				<motion.div 
+				<motion.div
 					className="w-full flex flex-col lg:flex-row items-start justify-end gap-6 lg:gap-6"
 					initial={{ opacity: 0, y: 20 }}
 					animate={{ opacity: 1, y: 0 }}
@@ -58,7 +58,8 @@ export default function Hero() {
 						className="w-10 lg:w-16 h-auto rotate-[80deg] lg:rotate-0"
 					/>
 					<p className="text-pretty text-primary font-handwritten text-2xl lg:text-3xl">
-						Únete a la lista de espera y te avisaremos <br className="hidden lg:block"/>cuando Senza esté disponible
+						Únete a la lista de espera y te avisaremos <br className="hidden lg:block" />
+						cuando Senza esté disponible
 					</p>
 				</motion.div>
 			</div>

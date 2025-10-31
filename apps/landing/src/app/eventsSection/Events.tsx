@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
 import EventsSlider from "./EventsSlider";
-import { EmblaOptionsType } from 'embla-carousel'
-import { motion } from 'motion/react'
+import { EmblaOptionsType } from "embla-carousel";
+import { motion } from "motion/react";
 
 type Card = {
 	title: string;
@@ -44,14 +44,14 @@ const items: Card[] = [
 ];
 
 const OPTIONS: EmblaOptionsType = {
-  containScroll: 'trimSnaps',
-  align: 'start',
-  skipSnaps: false,
-  dragFree: false,
-  slidesToScroll: 1
-}
-const SLIDE_COUNT = items.length
-const SLIDES = Array.from(Array(SLIDE_COUNT).keys())
+	containScroll: "trimSnaps",
+	align: "start",
+	skipSnaps: false,
+	dragFree: false,
+	slidesToScroll: 1,
+};
+const SLIDE_COUNT = items.length;
+const SLIDES = Array.from(Array(SLIDE_COUNT).keys());
 
 export default function Events() {
 	return (
@@ -73,7 +73,7 @@ export default function Events() {
 				transition={{ duration: 0.6 }}
 				className="pt-12 pb-6 lg:pt-16 lg:pb-4"
 			>
-				<EventsSlider  slides={SLIDES} options={OPTIONS} />
+				<EventsSlider slides={SLIDES} options={OPTIONS} />
 			</motion.div>
 
 			<div className="relative w-fit ms-auto">
