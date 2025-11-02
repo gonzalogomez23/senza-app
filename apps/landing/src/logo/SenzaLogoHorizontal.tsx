@@ -1,4 +1,4 @@
-const SenzaHorizontalIcon: React.FC<React.SVGProps<SVGSVGElement>> = ({
+const SenzaLogoHorizontal: React.FC<React.SVGProps<SVGSVGElement>> = ({
   className,
   ...props
 }) => (
@@ -39,4 +39,4 @@ const SenzaHorizontalIcon: React.FC<React.SVGProps<SVGSVGElement>> = ({
   </svg>
 );
 
-export default SenzaHorizontalIcon;
+export default SenzaLogoHorizontal;

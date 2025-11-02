@@ -100,7 +100,7 @@ const EventsCarousel: React.FC<PropType> = (props) => {
         </div>
       </div>
 
-      <div className="embla__controls pt-4">
+      <div className="embla__controls hidden lg:block pt-4">
         <div className="embla__buttons flex gap-6">
           <PrevButton onClick={onPrevButtonClick} disabled={prevBtnDisabled} className='rounded-md w-16 px-2 cursor-pointer py-4 hover:bg-accent transition-all duration-200'/>
           <NextButton onClick={onNextButtonClick} disabled={nextBtnDisabled} className='rounded-md w-16 px-2 cursor-pointer py-4 hover:bg-accent transition-all duration-200'/>
@@ -111,3 +111,4 @@ const EventsCarousel: React.FC<PropType> = (props) => {
 }
 
 export default EventsCarousel
+

@@ -3,7 +3,7 @@
 }
 
 @utility section-landing {
-	@apply w-full max-w-[1440px] mx-auto  px-6 sm:px-20 py-12 lg:py-20;
+	@apply w-full max-w-7xl mx-auto px-6 sm:px-20 py-14 lg:py-24;
 }
 
 @utility shadow-soft {

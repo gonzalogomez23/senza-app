@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Header from "./Header";
-import Hero from "./Hero";
-import Events from "./eventsSection/Events";
-import HowItWorks from "./HowItWorks";
-import Features from "./Features";
-import Waitlist from "./Waitlist";
-import Footer from "./Footer";
+import Hero from "../components/Home/Hero";
+import Events from "../components/Home/eventsSection/Events";
+import HowItWorks from "../components/Home/HowItWorks";
+import Features from "../components/Home/Features";
+import Waitlist from "../components/Home/Waitlist";
 
 export const metadata: Metadata = {
 	title: "Senza - Landing",
@@ -17,7 +15,6 @@ export const metadata: Metadata = {
 export default function Home() {
 	return (
 		<>
-			<Header/>
 			<main className="grow relative z-10 overflow-hidden">
 				<div className="w-full">
 					<Hero />
@@ -27,7 +24,6 @@ export default function Home() {
 					<Waitlist />
 				</div>
 			</main>
-			<Footer />
 		</>
 	);
 }

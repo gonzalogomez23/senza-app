@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Button } from "@ui/index";
 import Image from "next/image";
 import Link from "next/link";
-import Footer from "./Footer";
+import Footer from "../components/Footer";
 import { ArrowLeftIcon } from "lucide-react";
 
 export const metadata: Metadata = {

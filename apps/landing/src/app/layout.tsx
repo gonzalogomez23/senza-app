@@ -3,6 +3,8 @@ import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { APP } from "./seo.config";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(APP.url),
@@ -84,7 +86,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd()) }}
 				/>
 			</head>
-			<body className="min-h-screen font-sans">{children}</body>
+			<body className="min-h-screen font-sans">
+			<Header/>
+				{children}
+			<Footer/>
+			</body>
 		</html>
 	);
 }
