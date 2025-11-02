@@ -48,8 +48,8 @@ export function organizationLd() {
 		"@context": "https://schema.org",
 		"@type": "Organization",
 		name: "Private Chef",
-		url: process.env.NEXT_PUBLIC_APP_URL!,
-		logo: `${process.env.NEXT_PUBLIC_APP_URL}/logo.png`,
+		url: process.env.NEXT_PUBLIC_SITE_URL!,
+		logo: `${process.env.NEXT_PUBLIC_SITE_URL}/logo.png`,
 		sameAs: ["https://twitter.com/your_handle", "https://www.linkedin.com/company/your_company"],
 	};
 }
@@ -59,10 +59,10 @@ export function websiteLd() {
 		"@context": "https://schema.org",
 		"@type": "WebSite",
 		name: "Private Chef",
-		url: process.env.NEXT_PUBLIC_APP_URL!,
+		url: process.env.NEXT_PUBLIC_SITE_URL!,
 		potentialAction: {
 			"@type": "SearchAction",
-			target: `${process.env.NEXT_PUBLIC_APP_URL}/search?q={search_term_string}`,
+			target: `${process.env.NEXT_PUBLIC_SITE_URL}/search?q={search_term_string}`,
 			"query-input": "required name=search_term_string",
 		},
 	};

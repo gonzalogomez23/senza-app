@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { MoneyLockIcon } from "@landing/icons";
 import { CalendarDays, UserCheck, MessagesSquare } from "lucide-react";
@@ -31,7 +31,7 @@ const Features = () => {
 	return (
 		<section className="flex flex-col items-center gap-4 lg:gap-8 section-landing pb-20 lg:pb-28">
 			<div className="max-w-xl flex flex-col lg:items-center gap-3 lg:gap-6">
-				<motion.h2 
+				<motion.h2
 					className="text-2xl sm:text-4xl font-semibold"
 					initial={{ opacity: 0, y: 20 }}
 					whileInView={{ opacity: 1, y: 0 }}
@@ -40,15 +40,15 @@ const Features = () => {
 				>
 					¿Qué incluye Senza?
 				</motion.h2>
-				<motion.p 
+				<motion.p
 					className="text-pretty text-md sm:text-xl text-gray-600 lg:text-center mb-0 lg:mb-4"
 					initial={{ opacity: 0, y: 20 }}
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true, amount: 0.5 }}
 					transition={{ duration: 0.5, delay: 0.2 }}
 				>
-					Senza te conecta con chefs profesionales para crear experiencias a medida,
-					sin complicaciones.
+					Senza te conecta con chefs profesionales para crear experiencias a medida, sin
+					complicaciones.
 				</motion.p>
 			</div>
 

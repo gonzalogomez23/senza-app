@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Button, Input } from "@ui/index";
 import Image from "next/image";
@@ -19,7 +19,7 @@ export default function Waitlist() {
 						Senza está en camino
 					</motion.h2>
 
-					<motion.p 
+					<motion.p
 						className="text-md sm:text-xl text-white leading-relaxed"
 						initial={{ opacity: 0, y: 20 }}
 						whileInView={{ opacity: 1, y: 0 }}

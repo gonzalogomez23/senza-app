@@ -36,17 +36,16 @@ export default function NotFound() {
 							¡Ups! Esta página se ha perdido
 						</h2>
 						<p className="text-lg text-gray-600 leading-relaxed">
-							Parece que la página que buscas no existe o se ha movido. 
-							No te preocupes, nuestros chefs expertos te ayudarán a encontrar 
-							lo que necesitas.
+							Parece que la página que buscas no existe o se ha movido. No te preocupes, nuestros
+							chefs expertos te ayudarán a encontrar lo que necesitas.
 						</p>
 					</div>
-                    <Link href="/" className="flex-1">
-                        <Button className="w-full cursor-pointer">
-                            <ArrowLeftIcon className="w-4 h-4" />
-                            Volver al inicio
-                        </Button>
-                    </Link>
+					<Link href="/" className="flex-1">
+						<Button className="w-full cursor-pointer">
+							<ArrowLeftIcon className="w-4 h-4" />
+							Volver al inicio
+						</Button>
+					</Link>
 				</div>
 			</div>
 			<Footer />

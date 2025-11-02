@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import { CutleriesIcon, MagnifyingIcon, SwitchesIcon } from "@landing/icons";
@@ -9,20 +9,20 @@ const steps = [
 		number: 1,
 		text: "Encuentra a los profesionales ideales para tu evento",
 		icon: MagnifyingIcon,
-		justify: "justify-start"
+		justify: "justify-start",
 	},
 	{
 		number: 2,
 		text: "Personaliza la experiencia según tus preferencias",
 		icon: SwitchesIcon,
-		justify: "justify-center"
+		justify: "justify-center",
 	},
 	{
 		number: 3,
 		text: "Disfruta del servicio, con todo gestionado de forma segura y transparente",
 		icon: CutleriesIcon,
-		justify: "justify-end"
-	}
+		justify: "justify-end",
+	},
 ];
 
 export default function HowItWorks() {
@@ -46,7 +46,7 @@ export default function HowItWorks() {
 			</motion.div>
 			<div className="w-full flex flex-col items-start gap-6 relative lg:py-6">
 				<div className="flex flex-col items-start gap-3 lg:gap-6">
-					<motion.h2 
+					<motion.h2
 						className="text-2xl sm:text-4xl text-center font-semibold"
 						initial={{ opacity: 0, y: 20 }}
 						whileInView={{ opacity: 1, y: 0 }}
@@ -55,7 +55,7 @@ export default function HowItWorks() {
 					>
 						¿Cómo funciona?
 					</motion.h2>
-					<motion.p 
+					<motion.p
 						className="text-lg sm:text-xl text-gray-600 text-center lg:mb-4"
 						initial={{ opacity: 0, y: 20 }}
 						whileInView={{ opacity: 1, y: 0 }}
@@ -78,9 +78,7 @@ export default function HowItWorks() {
 						>
 							<article className="w-full lg:w-3/4 max-w-xl relative flex items-start justify-center bg-white rounded-2xl py-4 px-8 shadow-md gap-4 lg:gap-8">
 								<span className="font-serif text-4xl lg:text-6xl text-primary">{step.number}</span>
-								<p className="text-md lg:text-xl relative z-10">
-									{step.text}
-								</p>
+								<p className="text-md lg:text-xl relative z-10">{step.text}</p>
 								<Icon className="text-accent w-14 h-14 absolute right-4 bottom-0 z-0" />
 							</article>
 						</motion.div>

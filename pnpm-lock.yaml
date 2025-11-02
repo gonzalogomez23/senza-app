@@ -103,16 +103,16 @@ importers:
         specifier: 2.1.1
         version: 2.1.1
       embla-carousel:
-        specifier: ^8.6.0
+        specifier: 8.6.0
         version: 8.6.0
       embla-carousel-react:
-        specifier: ^8.6.0
+        specifier: 8.6.0
         version: 8.6.0(react@19.1.0)
       lucide-react:
         specifier: 0.545.0
         version: 0.545.0(react@19.1.0)
       motion:
-        specifier: ^12.23.24
+        specifier: 12.23.24
         version: 12.23.24(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       next:
         specifier: 15.5.4

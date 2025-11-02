@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
 			allow: isProd ? "/" : "",
 			disallow: isProd ? "" : "/",
 		},
-		sitemap: isProd ? [`${process.env.NEXT_PUBLIC_APP_URL}/sitemap.xml`] : [],
+		sitemap: isProd ? [`${process.env.NEXT_PUBLIC_SITE_URL}/sitemap.xml`] : [],
 	};
 }
