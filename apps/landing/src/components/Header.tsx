@@ -4,9 +4,7 @@ import { useMotionValueEvent, useScroll } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import InstagramIcon from "../icons/InstagramIcon";
-import TiktokIcon from "../icons/TikTokIcon";
-import ArrowRrssHeader from "../icons/ArrowRrssHeader";
+import { InstagramIcon, TikTokIcon, ArrowRrssHeader } from '../icons'
 
 const Header = () => {
 	const { scrollY } = useScroll();
@@ -36,10 +34,10 @@ const Header = () => {
 					/>
 					<div className="flex items-center gap-4">
 						<a href="https://www.instagram.com/madebysenza/" aria-label="Instagram" target="_blank" className="cursor-pointer p-1 lg:p-2">
-							<InstagramIcon className="w-6 h-6 text-primary" />
+							<InstagramIcon className="w-6 h-7 text-primary" />
 						</a>
 						<a href="#" aria-label="TikTok" target="_blank" className="cursor-pointer p-1 lg:p-2">
-							<TiktokIcon className="w-6 h-6 text-primary" />
+							<TikTokIcon className="w-6 h-7 text-primary" />
 						</a>
 					</div>
 				</div>

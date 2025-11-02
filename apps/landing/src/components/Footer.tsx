@@ -1,6 +1,6 @@
 import SenzaLogoBox from "@landing/logo/SenzaLogoBox";
-import InstagramIcon from "../icons/InstagramIcon";
-import TiktokIcon from "../icons/TikTokIcon";
+import { InstagramIcon, TikTokIcon } from '../icons'
+
 
 const Footer = () => {
   return (
@@ -15,7 +15,7 @@ const Footer = () => {
                 <SenzaLogoBox className="w-20" />
                 <div className="w-24 h-px bg-foreground/50 hidden lg:block"></div>
                 <a href="#" aria-label="TikTok" target="_blank" className="cursor-pointer p-2">
-                  <TiktokIcon className="w-6 h-6" />
+                  <TikTokIcon className="w-6 h-6" />
                 </a>  
             </div>
         </div>

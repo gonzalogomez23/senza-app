@@ -4,8 +4,8 @@ import {
     useEffect,
     useState
   } from 'react'
-  import { EmblaCarouselType } from 'embla-carousel'
-import ForkArrow from './ForkArrow'
+import { EmblaCarouselType } from 'embla-carousel'
+import { ForkArrow } from '@landing/icons'
   
   type UsePrevNextButtonsType = {
     prevBtnDisabled: boolean

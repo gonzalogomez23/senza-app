@@ -1,7 +1,6 @@
 "use client";
 
-import { MoneyLockIcon } from "@landing/icons";
-import { CalendarDays, UserCheck, MessagesSquare } from "lucide-react";
+import { CalendarDays, UserCheck, MessagesSquare, ShieldCheck } from "lucide-react";
 import { motion } from "motion/react";
 
 const Features = () => {
@@ -24,7 +23,7 @@ const Features = () => {
 		{
 			title: "Pagos seguros",
 			text: "Tu reserva está protegida hasta que el servicio se completa.",
-			icon: MoneyLockIcon,
+			icon: ShieldCheck,
 		},
 	];
 

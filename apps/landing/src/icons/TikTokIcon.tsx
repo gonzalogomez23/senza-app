@@ -1,4 +1,4 @@
-const TiktokIcon: React.FC<React.SVGProps<SVGSVGElement>> = ({ className, ...props }) => (
+const TikTokIcon: React.FC<React.SVGProps<SVGSVGElement>> = ({ className, ...props }) => (
 	<svg
 		viewBox="0 0 16 16"
 		xmlns="http://www.w3.org/2000/svg"
@@ -16,4 +16,4 @@ const TiktokIcon: React.FC<React.SVGProps<SVGSVGElement>> = ({ className, ...pro
 	</svg>
 );
 
-export default TiktokIcon;
+export default TikTokIcon;
