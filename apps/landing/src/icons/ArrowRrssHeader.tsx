@@ -15,5 +15,3 @@ const ArrowRrssHeader: React.FC<React.SVGProps<SVGSVGElement>> = ({ className, .
 );
 
 export default ArrowRrssHeader;
-
-

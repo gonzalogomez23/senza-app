@@ -12,5 +12,3 @@ const ForkArrow: React.FC<React.SVGProps<SVGSVGElement>> = ({ className, ...prop
 );
 
 export default ForkArrow;
-
-

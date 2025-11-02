@@ -87,9 +87,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				/>
 			</head>
 			<body className="min-h-screen font-sans">
-			<Header/>
+				<Header />
 				{children}
-			<Footer/>
+				<Footer />
 			</body>
 		</html>
 	);

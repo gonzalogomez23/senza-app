@@ -9,7 +9,7 @@ export default function Waitlist() {
 		<div className="relative w-full">
 			<section className="lg:min-h-[600px] relative z-20 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-20 section-landing py-16">
 				<div className="h-full flex flex-col items-start justify-center max-w-2xl gap-6 lg:pb-24">
-					<motion.h2 
+					<motion.h2
 						className="text-2xl lg:text-4xl font-semibold text-white leading-tight"
 						initial={{ opacity: 0, y: 20 }}
 						whileInView={{ opacity: 1, y: 0 }}
@@ -62,4 +62,3 @@ export default function Waitlist() {
 		</div>
 	);
 }
-
