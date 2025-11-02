@@ -1,3 +1,4 @@
+import Script from "next/script";
 import { lexend, allura, caveat } from "../lib/fonts";
 import "./globals.css";
 import type { Metadata } from "next";
@@ -5,6 +6,8 @@ import type { ReactNode } from "react";
 import { APP } from "./seo.config";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+
+const GA_ID = process.env.GA_MEASUREMENT_ID!;
 
 export const metadata: Metadata = {
 	metadataBase: new URL(APP.url),
@@ -87,6 +90,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 				/>
 			</head>
 			<body className="min-h-screen font-sans">
+				<Script
+					src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+					strategy="afterInteractive"
+				/>
+				<Script id="ga4-init" strategy="afterInteractive">
+					{`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${GA_ID}', { send_page_view: true });
+          `}
+				</Script>
 				<Header />
 				{children}
 				<Footer />
