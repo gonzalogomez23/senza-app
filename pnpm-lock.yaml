@@ -91,7 +91,7 @@ importers:
   apps/landing:
     dependencies:
       '@react-email/components':
-        specifier: ^0.5.7
+        specifier: 0.5.7
         version: 0.5.7(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
       '@senza/styles':
         specifier: workspace:*
