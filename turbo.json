@@ -1,5 +1,10 @@
 {
 	"$schema": "https://turbo.build/schema.json",
+  "globalEnv": [
+    "NODE_ENV",
+    "RESEND_API_KEY",
+    "GA_MEASUREMENT_ID"
+  ],
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
