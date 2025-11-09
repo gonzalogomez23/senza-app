@@ -49,7 +49,7 @@ export default function SignInPage() {
 					<h1 className="text-4xl font-serif">Inicia sesión</h1>
 					<div className="max-w-lg bg-white p-6 rounded-2xl shadow-soft w-full">
 						<p className="text-subtle-foreground mb-4">Inicia sesión en tu cuenta</p>
-						<form onSubmit={signIn} className="space-y-6 mb-4">
+						<form onSubmit={signIn} className="space-y-5 mb-3">
 							<div>
 								<Label htmlFor="email">Correo electrónico</Label>
 								<Input
@@ -69,17 +69,17 @@ export default function SignInPage() {
 									onChange={(e) => setPassword(e.target.value)}
 									placeholder="Contraseña"
 								/>
+								<Link href="/auth/forgot-password" className="underline text-sm mt-3 block">¿Has olvidado tu contraseña?</Link>
 							</div>
 							{err && <div className="text-sm text-red-600">{err}</div>}
 							<Button type="submit" className="w-full">
 								Iniciar sesión
 							</Button>
 						</form>
-						<button type="button" onClick={signInGoogle} className="w-full rounded border p-2 mb-5">
+						<button type="button" onClick={signInGoogle} className="w-full rounded border p-2 mb-3">
 							Continue with Google
 						</button>
-						<Link href="/auth/forgot-password" className="underline">¿Has olvidado tu contraseña?</Link>
-						<hr className="my-6 border-2 border-border" />
+						<hr className="my-4 border-border" />
 						<p className="text-subtle-foreground mb-3">Todavía no tienes una cuenta?</p>
 						<Link href="/auth/signup" className="text-primary">
 							<Button variant="outline" className="w-full">Regístrate</Button>

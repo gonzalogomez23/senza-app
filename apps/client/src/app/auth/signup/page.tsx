@@ -6,6 +6,8 @@ import { FormEvent, useState } from "react";
 import Image from "next/image";
 import { Input, Button, Label } from "@ui/components";
 import Link from "next/link";
+import PasswordRequirements from "./components/PasswordRequirements";
+import { isPasswordValid } from "./utils/passwordValidation";
 
 export default function SignUpPage() {
 	const [email, setEmail] = useState("");
@@ -18,6 +20,11 @@ export default function SignUpPage() {
 		e.preventDefault();
 		setErr(null);
 		setMessage(null);
+
+		if (!isPasswordValid(password)) {
+			setErr("La contraseña debe cumplir con todos los requisitos.");
+			return;
+		}
 
 		if (password !== confirmPassword) {
 			setErr("Las contraseñas no coinciden");
@@ -66,7 +73,7 @@ export default function SignUpPage() {
 					<h1 className="text-4xl font-serif">Crea tu cuenta</h1>
 					<div className="max-w-lg bg-white p-6 rounded-2xl shadow-soft w-full">
 						<p className="text-subtle-foreground mb-4">Regístrate para empezar a usar Senza</p>
-						<form onSubmit={signUp} className="space-y-6 mb-4">
+						<form onSubmit={signUp} className="space-y-6 mb-3">
 							<div>
 								<Label htmlFor="email">Correo electrónico</Label>
 								<Input
@@ -88,6 +95,7 @@ export default function SignUpPage() {
 									placeholder="Contraseña"
 									required
 								/>
+								<PasswordRequirements password={password} />
 							</div>
 							<div>
 								<Label htmlFor="confirm-password">Confirmar contraseña</Label>
@@ -106,10 +114,10 @@ export default function SignUpPage() {
 								Crear cuenta
 							</Button>
 						</form>
-						<button type="button" onClick={signUpGoogle} className="w-full rounded border p-2 mb-5">
+						<button type="button" onClick={signUpGoogle} className="w-full rounded border p-2">
 							Continuar con Google
 						</button>
-						<hr className="my-6 border-2 border-border" />
+						<hr className="my-6 border border-border" />
 						<p className="text-subtle-foreground mb-3">¿Ya tienes una cuenta?</p>
 						<Link href="/auth/signin" className="text-primary">
 							<Button variant="outline" className="w-full">Inicia sesión</Button>
