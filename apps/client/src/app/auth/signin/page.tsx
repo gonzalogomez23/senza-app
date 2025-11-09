@@ -1,7 +1,11 @@
 "use client";
 
+import SenzaLogoBox from "@ui/components/Logo/SenzaLogoBox";
 import { supabase } from "../../../lib/supabase/client";
 import { FormEvent, useState } from "react";
+import Image from "next/image";
+import { Input, Button, Label } from "@ui/components";
+import Link from "next/link";
 
 export default function SignInPage() {
 	const [email, setEmail] = useState("chef@test.com");
@@ -35,30 +39,54 @@ export default function SignInPage() {
 	};
 
 	return (
-		<main className="mx-auto max-w-md p-6">
-			<h1 className="text-xl font-semibold">Sign in</h1>
-			<form onSubmit={signIn} className="mt-4 space-y-3">
-				<input
-					className="w-full rounded border p-2"
-					value={email}
-					onChange={(e) => setEmail(e.target.value)}
-					placeholder="email"
-				/>
-				<input
-					className="w-full rounded border p-2"
-					type="password"
-					value={password}
-					onChange={(e) => setPassword(e.target.value)}
-					placeholder="password"
-				/>
-				{err && <div className="text-sm text-red-600">{err}</div>}
-				<button type="submit" className="w-full rounded bg-black p-2 text-white">
-					Sign in
-				</button>
-			</form>
-			<button type="button" onClick={signInGoogle} className="mt-3 w-full rounded border p-2">
-				Continue with Google
-			</button>
+		<main className="w-full h-screen flex">
+			<div className="w-3/5 h-full bg-primary">
+				<Image src="/auth/signin-bg.jpg" alt="Auth background" width={1920} height={1280} className="object-cover w-full h-full" />
+			</div>
+			<div className="h-full w-2/5 overflow-y-auto">
+				<div className="min-h-full flex flex-col items-center justify-center gap-8 p-24">
+					<SenzaLogoBox className="w-26 text-primary"/>
+					<h1 className="text-4xl font-serif">Inicia sesión</h1>
+					<div className="max-w-lg bg-white p-6 rounded-2xl shadow-soft w-full">
+						<p className="text-subtle-foreground mb-4">Inicia sesión en tu cuenta</p>
+						<form onSubmit={signIn} className="space-y-6 mb-4">
+							<div>
+								<Label htmlFor="email">Correo electrónico</Label>
+								<Input
+									id="email"
+									type="email"
+									value={email}
+									onChange={(e) => setEmail(e.target.value)}
+									placeholder="Correo electrónico"
+								/>
+							</div>
+							<div>
+								<Label htmlFor="password">Contraseña</Label>
+								<Input
+									id="password"
+									type="password"
+									value={password}
+									onChange={(e) => setPassword(e.target.value)}
+									placeholder="Contraseña"
+								/>
+							</div>
+							{err && <div className="text-sm text-red-600">{err}</div>}
+							<Button type="submit" className="w-full">
+								Iniciar sesión
+							</Button>
+						</form>
+						<button type="button" onClick={signInGoogle} className="w-full rounded border p-2 mb-5">
+							Continue with Google
+						</button>
+						<Link href="/auth/forgot-password" className="underline">¿Has olvidado tu contraseña?</Link>
+						<hr className="my-6 border-2 border-border" />
+						<p className="text-subtle-foreground mb-3">Todavía no tienes una cuenta?</p>
+						<Link href="/auth/signup" className="text-primary">
+							<Button variant="outline" className="w-full">Regístrate</Button>
+						</Link>
+					</div>
+				</div>
+			</div>
 		</main>
 	);
 }
