@@ -3,8 +3,7 @@
 	--font-sans: var(--font-lexend);
 	--font-serif: var(--font-allura);
 	--font-handwritten: var(--font-caveat);
-
-	--color-background: #FAFAFA;
+	--color-background: #fffcfa;
 	--color-foreground: #171717;
 	--color-primary: #741A28;
 	--color-secondary: #3B1111;
@@ -13,6 +12,7 @@
 	--color-primary-foreground: hsl(210 40% 98%);
 	--color-secondary-foreground: hsl(222.2 47.4% 11.2%);
 	--color-muted: hsl(210 40% 96.1%);
+	--color-subtle-foreground: #464646;
 	--color-muted-foreground: hsl(215.4 16.3% 46.9%);
 	--color-accent-foreground: hsl(222.2 47.4% 11.2%);
 	--color-destructive: hsl(0 84.2% 60.2%);

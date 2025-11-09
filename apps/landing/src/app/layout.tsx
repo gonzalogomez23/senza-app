@@ -1,4 +1,4 @@
-import { lexend, allura, caveat } from "../lib/fonts";
+import { lexend, allura, caveat } from "./fonts";
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";

@@ -1,4 +1,4 @@
-import SenzaLogoBox from "@landing/logo/SenzaLogoBox";
+import SenzaLogoBox from "@ui/components/Logo/SenzaLogoBox";
 import { InstagramIcon, TikTokIcon } from '../icons'
 
 

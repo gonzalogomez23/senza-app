@@ -1,3 +1,4 @@
+import { lexend, allura, caveat } from "./fonts";
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -68,7 +69,11 @@ export function websiteLd() {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
-		<html lang="en" suppressHydrationWarning>
+		<html
+			lang="en"
+			suppressHydrationWarning
+			className={`${allura.variable} ${lexend.variable} ${caveat.variable}`}
+		>
 			<head>
 				<title>{APP.name}</title>
 				<script
@@ -80,7 +85,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 					dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd()) }}
 				/>
 			</head>
-			<body className="min-h-screen bg-background text-foreground">
+			<body className="min-h-screen">
 				<ToastProvider>{children}</ToastProvider>
 			</body>
 		</html>
