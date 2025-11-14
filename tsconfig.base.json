@@ -12,7 +12,8 @@
 		"paths": {
 			"@ui/*": ["packages/ui/src/*"],
 			"@types/*": ["packages/types/src/*"],
-			"@landing/*": ["apps/landing/src/*"]
+			"@landing/*": ["apps/landing/src/*"],
+			"@client/*": ["apps/client/src/*"]
 		}
 	}
 }
