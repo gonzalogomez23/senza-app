@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Button, Input, Label, Textarea } from "@ui/components";
+
 import { toStepNumber, nextStep } from "../_utils/steps";
-import { useToast } from "../../../../components/ToastProvider";
-import { normalizeApiError } from "../../../../lib/apiError";
+import { useToast } from "@client/components/ToastProvider";
+import { normalizeApiError } from "@client/lib/apiError";
 
 const schema = z.object({
 	displayName: z.string().min(2, "Name too short").max(60, "Name too long"),
@@ -162,82 +164,67 @@ export default function ProfileMetaStep({ accessToken, me, profile, apiBase }: P
 	}, [API, accessToken, form, profile?.publicSlug, router, step, show]);
 
 	return (
-		<section className="space-y-5">
+		<section className="space-y-6">
 			{errors.form && (
-				<div className="rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+				<div className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3 text-sm text-destructive">
 					{errors.form}
 				</div>
 			)}
 
-			<div className="grid gap-2">
-				<label htmlFor="display-name" className="text-sm font-medium">
-					Display name
-				</label>
-				<input
+			<div className="space-y-2 text-left">
+				<Label htmlFor="display-name">Nombre público</Label>
+				<Input
 					id="display-name"
-					className="rounded border p-2"
-					placeholder="e.g. Chef Alejandro"
+					placeholder="Ej. Chef Alejandro"
 					value={form.displayName}
-					onChange={(e) => setField("displayName", e.target.value)}
+					onChange={(event) => setField("displayName", event.target.value)}
+					aria-invalid={Boolean(errors.displayName)}
 				/>
-				{errors.displayName && <p className="text-xs text-red-600">{errors.displayName}</p>}
+				{errors.displayName && <p className="text-sm text-destructive">{errors.displayName}</p>}
 			</div>
 
-			<div className="grid gap-2">
-				<label htmlFor="bio" className="text-sm font-medium">
-					Bio
-				</label>
-				<textarea
+			<div className="space-y-2 text-left">
+				<Label htmlFor="bio">Biografía</Label>
+				<Textarea
 					id="bio"
-					className="rounded border p-2"
 					rows={4}
-					placeholder="Short intro about your cuisine and experience"
+					placeholder="Cuéntanos tu experiencia y estilo culinario."
 					value={form.bio}
-					onChange={(e) => setField("bio", e.target.value)}
+					onChange={(event) => setField("bio", event.target.value)}
+					aria-invalid={Boolean(errors.bio)}
 				/>
-				{errors.bio && <p className="text-xs text-red-600">{errors.bio}</p>}
+				{errors.bio && <p className="text-sm text-destructive">{errors.bio}</p>}
 			</div>
 
-			<div className="grid gap-2">
-				<label htmlFor="public-slug" className="text-sm font-medium">
-					Public slug
-				</label>
-				<div className="flex gap-2">
-					<input
+			<div className="space-y-2 text-left">
+				<Label htmlFor="public-slug">Slug público</Label>
+				<div className="flex flex-col gap-3 md:flex-row md:items-center">
+					<Input
 						id="public-slug"
-						className="min-w-0 flex-1 rounded border p-2"
+						className="md:flex-1"
 						placeholder="chef-alejandro"
 						value={form.slug}
-						onChange={(e) => setField("slug", kebab(e.target.value))}
+						onChange={(event) => setField("slug", kebab(event.target.value))}
 						onBlur={checkSlug}
+						aria-invalid={Boolean(errors.slug)}
 					/>
-					<button
-						type="button"
-						onClick={checkSlug}
-						className="rounded border px-3 py-2"
-						disabled={!form.slug || checking}
-					>
-						{checking ? "Checking…" : "Check"}
-					</button>
+					<Button type="button" onClick={checkSlug} disabled={!form.slug || checking} variant="outline">
+						{checking ? "Comprobando…" : "Comprobar"}
+					</Button>
 				</div>
-				{slugAvailable === true && <p className="text-xs text-green-700">Slug is available</p>}
+				{slugAvailable === true && <p className="text-sm text-emerald-600">Slug disponible</p>}
 				{slugAvailable === false && (
-					<p className="text-xs text-red-600">{errors.slug || "Slug is taken"}</p>
+					<p className="text-sm text-destructive">{errors.slug || "Este slug ya está en uso"}</p>
 				)}
 				{slugAvailable === null && errors.slug && (
-					<p className="text-xs text-red-600">{errors.slug}</p>
+					<p className="text-sm text-destructive">{errors.slug}</p>
 				)}
 			</div>
 
-			<div className="flex justify-end gap-2">
-				<button
-					type="button"
-					onClick={onSave}
-					disabled={saving}
-					className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
-				>
-					{saving ? "Saving…" : "Save & Continue"}
-				</button>
+			<div className="flex justify-end">
+				<Button type="button" onClick={onSave} disabled={saving}>
+					{saving ? "Guardando…" : "Guardar y continuar"}
+				</Button>
 			</div>
 		</section>
 	);

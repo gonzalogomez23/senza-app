@@ -2,12 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { menuImagePath } from "../../../../lib/storagePaths";
-import { uploadImage } from "../../../../lib/upload";
+import { Button, Input, Label, Textarea } from "@ui/components";
+import { menuImagePath } from "@client/lib/storagePaths";
+import { uploadImage } from "@client/lib/upload";
 import { nextStep, toStepNumber } from "../_utils/steps";
-import { supabase } from "../../../../lib/supabase/client";
-import { useToast } from "../../../../components/ToastProvider";
-import { normalizeApiError } from "../../../../lib/apiError";
+import { supabase } from "@client/lib/supabase/client";
+import { useToast } from "@client/components/ToastProvider";
+import { normalizeApiError } from "@client/lib/apiError";
 
 type Menu = {
 	id: string;
@@ -199,7 +200,7 @@ export default function MenusStep({ accessToken }: Props) {
 	const deleteMenu = useCallback(
 		async (id: string) => {
 			setErr(null);
-			const ok = confirm("Delete this menu? This action cannot be undone.");
+			const ok = confirm("¿Eliminar este menú? Esta acción no se puede deshacer.");
 			if (!ok) return;
 			try {
 				const res = await fetch(`${API}/professionals/menus/${id}`, {
@@ -228,157 +229,192 @@ export default function MenusStep({ accessToken }: Props) {
 	return (
 		<section className="space-y-8">
 			{err && (
-				<div className="rounded border border-red-300 bg-red-50 p-2 text-sm text-red-700">
+				<div className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3 text-sm text-destructive">
 					{err}
 				</div>
 			)}
-			<div className="rounded border p-4">
-				<h3 className="mb-3 text-lg font-medium">Create a menu</h3>
-				<div className="grid gap-3">
-					<input
-						className="rounded border p-2"
-						placeholder="Title"
-						value={title}
-						onChange={(e) => setTitle(e.target.value)}
-					/>
-					<textarea
-						className="rounded border p-2"
-						rows={3}
-						placeholder="Description"
-						value={desc}
-						onChange={(e) => setDesc(e.target.value)}
-					/>
-					<div className="flex items-center gap-2">
-						<span className="text-sm opacity-70">€</span>
-						<input
-							className="rounded border p-2"
-							placeholder="0.00"
-							value={price}
-							onChange={(e) => setPrice(e.target.value)}
+
+			<div className="rounded-2xl border border-border/60 bg-white/80 p-6 shadow-xs">
+				<div className="space-y-1 text-left">
+					<h3 className="text-lg font-semibold text-foreground">Crea un menú</h3>
+					<p className="text-sm text-muted-foreground">
+						Describe una propuesta atractiva para tus comensales. Podrás editarla en cualquier momento.
+					</p>
+				</div>
+				<div className="mt-6 grid gap-5 text-left">
+					<div className="space-y-2">
+						<Label htmlFor="menu-title">Título</Label>
+						<Input
+							id="menu-title"
+							placeholder="Ej. Cena degustación mediterránea"
+							value={title}
+							onChange={(event) => setTitle(event.target.value)}
 						/>
 					</div>
-					<div className="flex items-center gap-3">
-						<input
+
+					<div className="space-y-2">
+						<Label htmlFor="menu-description">Descripción</Label>
+						<Textarea
+							id="menu-description"
+							rows={4}
+							placeholder="Resume los platos y la experiencia que ofreces."
+							value={desc}
+							onChange={(event) => setDesc(event.target.value)}
+						/>
+					</div>
+
+					<div className="space-y-2">
+						<Label htmlFor="menu-price">Precio por persona (€)</Label>
+						<div className="relative">
+							<span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+								€
+							</span>
+							<Input
+								id="menu-price"
+								className="pl-8"
+								placeholder="0.00"
+								value={price}
+								onChange={(event) => setPrice(event.target.value)}
+								inputMode="decimal"
+							/>
+						</div>
+					</div>
+
+					<div className="space-y-2">
+						<Label htmlFor="menu-image">Imagen del menú (opcional)</Label>
+						<Input
+							id="menu-image"
 							type="file"
 							accept="image/*"
-							onChange={(e) => onPickNewImg(e.target.files?.[0] || null)}
+							onChange={(event) => onPickNewImg(event.target.files?.[0] || null)}
 						/>
-						{newImg && <span className="text-xs opacity-70">{newImg.name}</span>}
+						{newImg && <span className="text-sm text-muted-foreground">{newImg.name}</span>}
 					</div>
+
 					<div className="flex justify-end">
-						<button
-							type="button"
-							onClick={createMenu}
-							disabled={saving}
-							className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
-						>
-							{saving ? "Saving…" : "Add menu"}
-						</button>
+						<Button type="button" onClick={createMenu} disabled={saving}>
+							{saving ? "Guardando menú…" : "Añadir menú"}
+						</Button>
 					</div>
 				</div>
 			</div>
-			<div className="space-y-3">
-				<h3 className="text-lg font-medium">Your menus</h3>
-				{loading && <div className="text-sm opacity-70">Loading menus…</div>}
+
+			<div className="space-y-4">
+				<div className="flex items-center justify-between text-left">
+					<h3 className="text-lg font-semibold text-foreground">Tus menús</h3>
+					{loading && <span className="text-sm text-muted-foreground">Cargando…</span>}
+				</div>
 				{!loading && menus.length === 0 && (
-					<div className="text-sm opacity-70">No menus yet. Create your first one above.</div>
+					<div className="rounded-xl border border-dashed border-muted-foreground/40 bg-muted/30 px-5 py-4 text-sm text-muted-foreground">
+						Todavía no has creado menús. Añade el primero con el formulario superior.
+					</div>
 				)}
+
 				{!loading &&
-					menus.map((m) => (
-						<div key={m.id} className="flex items-start justify-between gap-4 rounded border p-3">
-							<div className="flex-1">
-								<div className="font-medium">
-									{m.title} — €{centsToEuros(m.priceCents)}
+					menus.map((menu) => (
+						<div
+							key={menu.id}
+							className="flex flex-col gap-4 rounded-2xl border border-border/60 bg-white/80 p-5 shadow-xs md:flex-row md:items-start md:justify-between"
+						>
+							<div className="flex-1 space-y-2 text-left">
+								<div className="text-base font-semibold text-foreground">
+									{menu.title} · €{centsToEuros(menu.priceCents)}
 								</div>
-								<div className="text-sm opacity-75">{m.description}</div>
-								{m.imageUrl && (
+								<p className="text-sm text-muted-foreground">{menu.description}</p>
+								{menu.imageUrl && (
 									<img
-										src={m.imageUrl}
-										alt={m.title}
-										className="mt-2 h-28 w-full max-w-sm rounded object-cover"
+										src={menu.imageUrl}
+										alt={menu.title}
+										className="h-32 w-full max-w-sm rounded-xl object-cover"
 									/>
 								)}
 							</div>
-							<div className="flex shrink-0 gap-2">
-								<button
-									type="button"
-									className="rounded border px-3 py-1 text-sm"
-									onClick={() => openEdit(m)}
-								>
-									Edit
-								</button>
-								<button
-									type="button"
-									className="rounded border px-3 py-1 text-sm"
-									onClick={() => deleteMenu(m.id)}
-								>
-									Delete
-								</button>
+							<div className="flex flex-wrap gap-2 self-end md:self-center">
+								<Button type="button" variant="outline" onClick={() => openEdit(menu)}>
+									Editar
+								</Button>
+								<Button type="button" variant="ghost" onClick={() => deleteMenu(menu.id)}>
+									Eliminar
+								</Button>
 							</div>
 						</div>
 					))}
 			</div>
+
 			{editing && (
-				<div className="rounded border p-4">
-					<h4 className="mb-3 font-medium">Edit menu</h4>
-					<div className="grid gap-3">
-						<input
-							className="rounded border p-2"
-							value={editing.title}
-							onChange={(e) => setEditing({ ...editing, title: e.target.value })}
-						/>
-						<textarea
-							className="rounded border p-2"
-							rows={3}
-							value={editing.description}
-							onChange={(e) => setEditing({ ...editing, description: e.target.value })}
-						/>
-						<div className="flex items-center gap-2">
-							<span className="text-sm opacity-70">€</span>
-							<input
-								className="rounded border p-2"
-								value={centsToEuros(editing.priceCents)}
-								onChange={(e) => {
-									const c = eurosToCents(e.target.value);
-									setEditing({ ...editing, priceCents: c });
-								}}
+				<div className="rounded-2xl border border-border/60 bg-white/80 p-6 shadow-xs text-left">
+					<h4 className="text-lg font-semibold text-foreground">Editar menú</h4>
+					<div className="mt-4 grid gap-5">
+						<div className="space-y-2">
+							<Label htmlFor="edit-title">Título</Label>
+							<Input
+								id="edit-title"
+								value={editing.title}
+								onChange={(event) => setEditing({ ...editing, title: event.target.value })}
 							/>
 						</div>
-						<div className="flex items-center gap-3">
-							<input
+						<div className="space-y-2">
+							<Label htmlFor="edit-description">Descripción</Label>
+							<Textarea
+								id="edit-description"
+								rows={4}
+								value={editing.description}
+								onChange={(event) =>
+									setEditing({ ...editing, description: event.target.value })
+								}
+							/>
+						</div>
+						<div className="space-y-2">
+							<Label htmlFor="edit-price">Precio por persona (€)</Label>
+							<div className="relative">
+								<span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+									€
+								</span>
+								<Input
+									id="edit-price"
+									className="pl-8"
+									value={centsToEuros(editing.priceCents)}
+									onChange={(event) => {
+										const cents = eurosToCents(event.target.value);
+										setEditing({ ...editing, priceCents: cents });
+									}}
+									inputMode="decimal"
+								/>
+							</div>
+						</div>
+						<div className="space-y-2">
+							<Label htmlFor="edit-image">Actualizar imagen (opcional)</Label>
+							<Input
+								id="edit-image"
 								type="file"
 								accept="image/*"
-								onChange={(e) => onPickEditImg(e.target.files?.[0] || null)}
+								onChange={(event) => onPickEditImg(event.target.files?.[0] || null)}
 							/>
-							{editImg && <span className="text-xs opacity-70">{editImg.name}</span>}
+							{editImg && <span className="text-sm text-muted-foreground">{editImg.name}</span>}
 						</div>
-						<div className="flex justify-end gap-2">
-							<button
+						<div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+							<Button
 								type="button"
-								className="rounded border px-3 py-2"
+								variant="ghost"
 								onClick={() => {
 									setEditing(null);
 									setEditImg(null);
 								}}
 							>
-								Cancel
-							</button>
-							<button
-								type="button"
-								className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
-								onClick={updateMenu}
-								disabled={updating}
-							>
-								{updating ? "Saving…" : "Save changes"}
-							</button>
+								Cancelar
+							</Button>
+							<Button type="button" onClick={updateMenu} disabled={updating}>
+								{updating ? "Guardando cambios…" : "Guardar cambios"}
+							</Button>
 						</div>
 					</div>
 				</div>
 			)}
+
 			<div className="flex justify-end">
-				<button type="button" onClick={goNext} className="rounded bg-black px-4 py-2 text-white">
-					Continue
-				</button>
+				<Button type="button" onClick={goNext}>
+					Continuar
+				</Button>
 			</div>
 		</section>
 	);

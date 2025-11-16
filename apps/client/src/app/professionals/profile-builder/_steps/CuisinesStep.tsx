@@ -2,9 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Button } from "@ui/components";
+import { cn } from "@ui/lib/utils";
+
 import { nextStep, toStepNumber } from "../_utils/steps";
-import { useToast } from "../../../../components/ToastProvider";
-import { normalizeApiError } from "../../../../lib/apiError";
+import { useToast } from "@client/components/ToastProvider";
+import { normalizeApiError } from "@client/lib/apiError";
 
 type Cuisine = { slug: string; label: string };
 
@@ -50,13 +53,13 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 			});
 			if (!res.ok) {
 				const payload = await res.json().catch(() => ({}));
-				throw new Error(payload?.message || "Failed to load cuisines");
+				throw new Error(payload?.message || "Error al cargar las cocinas");
 			}
 			const data: Cuisine[] = await res.json();
 			setAll(data);
 		} catch (e: any) {
-			setError(e?.message || "Failed to load cuisines");
-			show({ variant: "error", title: "Load cuisines failed", message: normalizeApiError(e) });
+			setError(e?.message || "Error al cargar las cocinas");
+			show({ variant: "error", title: "Error al cargar las cocinas", message: normalizeApiError(e) });
 		} finally {
 			setLoading(false);
 		}
@@ -73,8 +76,8 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 	const save = useCallback(async () => {
 		setError(null);
 		if (selected.length < 1) {
-			setError("Please choose at least one cuisine.");
-			show({ variant: "warning", message: "Please choose at least one cuisine." });
+			setError("Por favor, selecciona al menos una cocina.");
+			show({ variant: "warning", message: "Por favor, selecciona al menos una cocina." });
 			return;
 		}
 		setSaving(true);
@@ -86,14 +89,14 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 			});
 			if (!res.ok) {
 				const payload = await res.json().catch(() => ({}));
-				throw new Error(payload?.message || "Failed to save cuisines");
+				throw new Error(payload?.message || "Error al guardar las cocinas");
 			}
-			show({ variant: "success", message: "Cuisines saved" });
+			show({ variant: "success", message: "Cocinas guardadas" });
 			const next = nextStep(step);
 			router.push(`/professionals/profile-builder?step=${next}`);
 		} catch (e: any) {
-			setError(e?.message || "Failed to save cuisines");
-			show({ variant: "error", title: "Save cuisines failed", message: normalizeApiError(e) });
+			setError(e?.message || "Error al guardar las cocinas");
+			show({ variant: "error", title: "Error al guardar las cocinas", message: normalizeApiError(e) });
 		} finally {
 			setSaving(false);
 		}
@@ -108,67 +111,62 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 	}, []);
 
 	return (
-		<section className="space-y-5">
+		<section className="space-y-6">
 			{error && (
-				<div className="rounded border border-red-300 bg-red-50 p-2 text-sm text-red-700">
+				<div className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3 text-sm text-destructive">
 					{error}
 				</div>
 			)}
 
-			<div className="flex items-center justify-between">
-				<div className="text-sm opacity-70">
-					{loading ? "Loading cuisines…" : `${all.length} cuisines · ${selected.length} selected`}
+			<div className="flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+				<div>
+					{loading
+						? "Cargando cocinas…"
+						: `${all.length} opciones • ${selected.length} seleccionadas`}
 				</div>
-				<div className="flex gap-2">
-					<button
+				<div className="flex flex-wrap gap-2">
+					<Button
 						type="button"
+						variant="ghost"
 						onClick={selectAll}
-						className="rounded border px-3 py-1 text-sm"
 						disabled={loading || all.length === 0}
+						className="px-4"
 					>
-						Select all
-					</button>
-					<button
-						type="button"
-						onClick={clearAll}
-						className="rounded border px-3 py-1 text-sm"
-						disabled={loading}
-					>
-						Clear
-					</button>
+						Seleccionar todas
+					</Button>
+					<Button type="button" variant="ghost" onClick={clearAll} disabled={loading} className="px-4">
+						Limpiar
+					</Button>
 				</div>
 			</div>
 
-			<div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+			<div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+				{loading && <div className="col-span-full text-sm text-muted-foreground">Cargando…</div>}
 				{!loading &&
-					all.map((c) => {
-						const on = selected.includes(c.slug);
+					all.map((cuisine) => {
+						const active = selected.includes(cuisine.slug);
 						return (
-							<button
-								key={c.slug}
+							<Button
+								key={cuisine.slug}
 								type="button"
-								onClick={() => toggle(c.slug)}
-								className={`truncate rounded-full border px-3 py-2 text-left text-sm transition ${
-									on ? "bg-black text-white" : "hover:bg-muted"
-								}`}
-								aria-pressed={on}
+								variant={active ? "default" : "outline"}
+								className={cn(
+									"w-full justify-center rounded-full px-4 py-2 text-sm",
+									active ? "shadow-sm" : "border-muted-foreground/30 text-primary hover:bg-primary/10 hover:text-primary",
+								)}
+								onClick={() => toggle(cuisine.slug)}
+								aria-pressed={active}
 							>
-								{c.label}
-							</button>
+								{cuisine.label}
+							</Button>
 						);
 					})}
-				{loading && <div className="col-span-full text-sm opacity-70">Loading…</div>}
 			</div>
 
 			<div className="flex justify-end">
-				<button
-					type="button"
-					onClick={save}
-					disabled={saving || loading}
-					className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
-				>
-					{saving ? "Saving…" : "Save & Continue"}
-				</button>
+				<Button type="button" onClick={save} disabled={saving || loading}>
+					{saving ? "Guardando…" : "Guardar y continuar"}
+				</Button>
 			</div>
 		</section>
 	);

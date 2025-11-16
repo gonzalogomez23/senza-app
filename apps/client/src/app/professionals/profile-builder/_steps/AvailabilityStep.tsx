@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Button } from "@ui/components";
+
 import { nextStep, toStepNumber } from "../_utils/steps";
-import { AvailabilityCalendar } from "../../../../components/AvailabilityCalendar";
-import { useToast } from "../../../../components/ToastProvider";
-import { normalizeApiError } from "../../../../lib/apiError";
+import { AvailabilityCalendar } from "@client/components/AvailabilityCalendar";
+import { useToast } from "@client/components/ToastProvider";
+import { normalizeApiError } from "@client/lib/apiError";
 
 type AvRow = { date: string; isAvailable: boolean; notes?: string | null };
 
@@ -137,38 +139,38 @@ export default function AvailabilityStep({ accessToken }: Props) {
 	}, [router, step]);
 
 	return (
-		<section className="space-y-4">
+		<section className="space-y-6">
 			{err && (
-				<div className="rounded border border-red-300 bg-red-50 p-2 text-sm text-red-700">
+				<div className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3 text-sm text-destructive">
 					{err}
 				</div>
 			)}
 
-			<div className="flex items-center justify-between">
-				<button type="button" className="rounded border px-3 py-1 text-sm" onClick={prevMonth}>
-					&larr; Prev
-				</button>
-				<div className="text-sm font-medium">
-					{new Date(Date.UTC(year, month, 1)).toLocaleString(undefined, {
-						month: "long",
-						year: "numeric",
-						timeZone: "UTC",
-					})}
+			<div className="rounded-2xl border border-border/60 bg-white/80 p-6 shadow-xs">
+				<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+					<Button type="button" variant="outline" onClick={prevMonth} className="w-full sm:w-auto">
+						&larr; Mes anterior
+					</Button>
+					<div className="text-center text-sm font-medium capitalize text-foreground sm:text-base">
+						{new Date(Date.UTC(year, month, 1)).toLocaleString(undefined, {
+							month: "long",
+							year: "numeric",
+							timeZone: "UTC",
+						})}
+					</div>
+					<Button type="button" variant="outline" onClick={nextMonth} className="w-full sm:w-auto">
+						Mes siguiente &rarr;
+					</Button>
 				</div>
-				<button type="button" className="rounded border px-3 py-1 text-sm" onClick={nextMonth}>
-					Next &rarr;
-				</button>
+				<div className="mt-6">
+					<AvailabilityCalendar month={month} year={year} selected={available} onToggle={onToggle} />
+				</div>
 			</div>
-			<AvailabilityCalendar month={month} year={year} selected={available} onToggle={onToggle} />
+
 			<div className="flex justify-end">
-				<button
-					type="button"
-					onClick={goNext}
-					className="rounded bg-black px-4 py-2 text-white"
-					disabled={loading}
-				>
-					Continue
-				</button>
+				<Button type="button" onClick={goNext} disabled={loading}>
+					Continuar
+				</Button>
 			</div>
 		</section>
 	);

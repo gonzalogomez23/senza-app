@@ -2,8 +2,10 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useToast } from "../../../../components/ToastProvider";
-import { normalizeApiError } from "../../../../lib/apiError";
+import { Badge, Button } from "@ui/components";
+
+import { useToast } from "@client/components/ToastProvider";
+import { normalizeApiError } from "@client/lib/apiError";
 
 type Props = {
 	accessToken: string;
@@ -50,130 +52,166 @@ export default function ReviewStep({ accessToken, profile }: Props) {
 		[router],
 	);
 
-	const missing = [
-		!profile.photoUrl && "Profile photo",
-		!profile.introVideoUrl && "Intro video",
-		!profile.cuisines?.length && "Cuisines",
-		!profile.menus?.length && "Menus",
-	].filter(Boolean) as string[];
+	const missing: string[] = [];
+	if (!profile.photoUrl) missing.push("Foto de perfil");
+	if (!profile.introVideoUrl) missing.push("Video de presentación");
+	if (!profile.cuisines?.length) missing.push("Cocinas seleccionadas");
+	if (!profile.menus?.length) missing.push("Menús creados");
 
 	return (
-		<section className="space-y-6">
-			<h2 className="text-xl font-semibold">Review your profile</h2>
-			<p className="text-sm text-muted-foreground">
-				Check your information before submitting for verification. You can still edit any section.
-			</p>
+		<section className="space-y-7 text-left">
+			<div className="space-y-2">
+				<h2 className="text-2xl font-semibold text-foreground">Revisa tu perfil</h2>
+				<p className="text-sm text-muted-foreground">
+					Asegúrate de que toda la información esté completa antes de enviarla para revisión.
+				</p>
+			</div>
+
 			{err && (
-				<div className="rounded border border-red-300 bg-red-50 p-2 text-sm text-red-700">
+				<div className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3 text-sm text-destructive">
 					{err}
 				</div>
 			)}
 			{success && (
-				<div className="rounded border border-green-300 bg-green-50 p-2 text-sm text-green-700">
-					Your profile has been submitted for review. An admin will verify it soon!
+				<div className="rounded-xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm text-emerald-700">
+					Tu perfil ha sido enviado para revisión. Te avisaremos en cuanto se verifique.
 				</div>
 			)}
-			<div className="grid gap-2">
-				<div className="flex items-center justify-between">
-					<h3 className="font-medium">Profile photo</h3>
-					<button type="button" className="text-sm underline" onClick={() => editStep(1)}>
-						Edit
-					</button>
-				</div>
-				{profile.photoUrl ? (
-					<img
-						src={profile.photoUrl}
-						alt="profile"
-						className="h-24 w-24 rounded-full object-cover"
-					/>
-				) : (
-					<div className="text-sm text-red-600">Missing</div>
-				)}
-			</div>
-			<div className="grid gap-2">
-				<div className="flex items-center justify-between">
-					<h3 className="font-medium">Intro video</h3>
-					<button type="button" className="text-sm underline" onClick={() => editStep(1)}>
-						Edit
-					</button>
-				</div>
-				{profile.introVideoUrl ? (
-					<video
-						controls
-						poster={profile.videoThumbUrl || undefined}
-						className="aspect-video w-full max-w-md rounded-lg border"
-						src={profile.introVideoUrl}
-					/>
-				) : (
-					<div className="text-sm text-red-600">Missing</div>
-				)}
-			</div>
-			<div className="grid gap-2">
-				<div className="flex items-center justify-between">
-					<h3 className="font-medium">Cuisines</h3>
-					<button type="button" className="text-sm underline" onClick={() => editStep(2)}>
-						Edit
-					</button>
-				</div>
-				{profile.cuisines?.length ? (
-					<div className="flex flex-wrap gap-2">
-						{profile.cuisines.map((c: any) => (
-							<span
-								key={c.slug || c.cuisine?.slug}
-								className="rounded-full border px-3 py-1 text-sm"
-							>
-								{c.label || c.cuisine?.label}
-							</span>
-						))}
+
+			<div className="grid gap-5">
+				<div className="rounded-2xl border border-border/60 bg-white/80 p-5 shadow-xs">
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<div>
+							<h3 className="text-base font-semibold text-foreground">Foto de perfil</h3>
+							<p className="text-sm text-muted-foreground">
+								Una imagen clara genera confianza en tus clientes.
+							</p>
+						</div>
+						<Button type="button" variant="ghost" onClick={() => editStep(1)}>
+							Editar
+						</Button>
 					</div>
-				) : (
-					<div className="text-sm text-red-600">No cuisines selected</div>
-				)}
-			</div>
-			<div className="grid gap-2">
-				<div className="flex items-center justify-between">
-					<h3 className="font-medium">Menus</h3>
-					<button type="button" className="text-sm underline" onClick={() => editStep(3)}>
-						Edit
-					</button>
+					<div className="mt-4">
+						{profile.photoUrl ? (
+							<img
+								src={profile.photoUrl}
+								alt="Foto de perfil"
+								className="h-24 w-24 rounded-full object-cover"
+							/>
+						) : (
+							<Badge variant="destructive">Pendiente</Badge>
+						)}
+					</div>
 				</div>
-				{profile.menus?.length ? (
-					<ul className="space-y-1">
-						{profile.menus.map((m: any) => (
-							<li key={m.id} className="text-sm">
-								<span className="font-medium">{m.title}</span> — €{(m.priceCents / 100).toFixed(2)}
-							</li>
-						))}
-					</ul>
-				) : (
-					<div className="text-sm text-red-600">No menus created</div>
-				)}
-			</div>
-			<div className="grid gap-2">
-				<div className="flex items-center justify-between">
-					<h3 className="font-medium">Availability</h3>
-					<button type="button" className="text-sm underline" onClick={() => editStep(4)}>
-						Edit
-					</button>
+
+				<div className="rounded-2xl border border-border/60 bg-white/80 p-5 shadow-xs">
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<div>
+							<h3 className="text-base font-semibold text-foreground">Video de presentación</h3>
+							<p className="text-sm text-muted-foreground">
+								Presenta tu estilo y personalidad con un video breve.
+							</p>
+						</div>
+						<Button type="button" variant="ghost" onClick={() => editStep(1)}>
+							Editar
+						</Button>
+					</div>
+					<div className="mt-4">
+						{profile.introVideoUrl ? (
+							<video
+								controls
+								poster={profile.videoThumbUrl || undefined}
+								className="aspect-video w-full max-w-md rounded-xl border"
+								src={profile.introVideoUrl}
+							/>
+						) : (
+							<Badge variant="destructive">Pendiente</Badge>
+						)}
+					</div>
 				</div>
-				<p className="text-sm text-muted-foreground">
-					Availability calendar configured manually. (Open editor to adjust specific days.)
-				</p>
+
+				<div className="rounded-2xl border border-border/60 bg-white/80 p-5 shadow-xs">
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<div>
+							<h3 className="text-base font-semibold text-foreground">Cocinas</h3>
+							<p className="text-sm text-muted-foreground">
+								Escoge los estilos culinarios que dominas para destacar tu expertise.
+							</p>
+						</div>
+						<Button type="button" variant="ghost" onClick={() => editStep(2)}>
+							Editar
+						</Button>
+					</div>
+					<div className="mt-4 flex flex-wrap gap-2">
+						{profile.cuisines?.length ? (
+							profile.cuisines.map((cuisine: any) => (
+								<Badge key={cuisine.slug || cuisine.cuisine?.slug} variant="outline">
+									{cuisine.label || cuisine.cuisine?.label}
+								</Badge>
+							))
+						) : (
+							<Badge variant="destructive">Pendiente</Badge>
+						)}
+					</div>
+				</div>
+
+				<div className="rounded-2xl border border-border/60 bg-white/80 p-5 shadow-xs">
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<div>
+							<h3 className="text-base font-semibold text-foreground">Menús</h3>
+							<p className="text-sm text-muted-foreground">
+								Detalla tus propuestas con precio por persona y descripción.
+							</p>
+						</div>
+						<Button type="button" variant="ghost" onClick={() => editStep(3)}>
+							Editar
+						</Button>
+					</div>
+					<div className="mt-4">
+						{profile.menus?.length ? (
+							<ul className="space-y-1 text-sm text-foreground">
+								{profile.menus.map((menu: any) => (
+									<li key={menu.id}>
+										<span className="font-medium">{menu.title}</span> · €
+										{(menu.priceCents / 100).toFixed(2)}
+									</li>
+								))}
+							</ul>
+						) : (
+							<Badge variant="destructive">Pendiente</Badge>
+						)}
+					</div>
+				</div>
+
+				<div className="rounded-2xl border border-border/60 bg-white/80 p-5 shadow-xs">
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						<div>
+							<h3 className="text-base font-semibold text-foreground">Disponibilidad</h3>
+							<p className="text-sm text-muted-foreground">
+								Asegúrate de que el calendario refleje correctamente tus fechas libres.
+							</p>
+						</div>
+						<Button type="button" variant="ghost" onClick={() => editStep(4)}>
+							Editar
+						</Button>
+					</div>
+					<p className="mt-4 text-sm text-muted-foreground">
+						Revisa tu calendario para confirmar que los días seleccionados son correctos.
+					</p>
+				</div>
 			</div>
+
 			{missing.length > 0 && (
-				<div className="rounded border border-yellow-300 bg-yellow-50 p-2 text-sm text-yellow-700">
-					Missing required fields: {missing.join(", ")}
+				<div className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-3 text-sm text-amber-800">
+					Faltan algunos campos obligatorios:
+					<span className="ml-1 font-medium">{missing.join(", ")}</span>
 				</div>
 			)}
+
 			<div className="flex justify-end">
-				<button
-					type="button"
-					onClick={publish}
-					disabled={publishing || missing.length > 0}
-					className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
-				>
-					{publishing ? "Publishing…" : "Publish profile"}
-				</button>
+				<Button type="button" onClick={publish} disabled={publishing || missing.length > 0}>
+					{publishing ? "Enviando…" : "Enviar para revisión"}
+				</Button>
 			</div>
 		</section>
 	);

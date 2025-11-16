@@ -1,12 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { supabase } from "../../../../lib/supabase/client";
-import { photoPath, thumbPath, videoPath } from "../../../../lib/storagePaths";
-import { uploadImage, uploadThumb, uploadVideo } from "../../../../lib/upload";
-import { grabVideoFrame } from "../../../../lib/videoThumb";
-import { useToast } from "../../../../components/ToastProvider";
-import { normalizeApiError } from "../../../../lib/apiError";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Button, Label } from "@ui/components";
+import { ArrowRight, Upload, Video, Image as ImageIcon, FileText } from "lucide-react";
+
+import { supabase } from "@client/lib/supabase/client";
+import { photoPath, thumbPath, videoPath } from "@client/lib/storagePaths";
+import { uploadImage, uploadThumb, uploadVideo } from "@client/lib/upload";
+import { grabVideoFrame } from "@client/lib/videoThumb";
+import { useToast } from "@client/components/ToastProvider";
+import { normalizeApiError } from "@client/lib/apiError";
+import { nextStep, toStepNumber } from "../_utils/steps";
 
 type Props = {
 	accessToken: string;
@@ -14,60 +19,143 @@ type Props = {
 };
 
 export default function MediaStep({ accessToken, profile }: Props) {
+	const router = useRouter();
+	const params = useSearchParams();
+	const step = toStepNumber(params.get("step"));
+	
 	const [uid, setUid] = useState<string | null>(null);
 	const [photoFile, setPhotoFile] = useState<File | null>(null);
 	const [photoPreview, setPhotoPreview] = useState<string | null>(null);
-	const [saving, setSaving] = useState(false);
-	const [error, setError] = useState<string | null>(null);
+	const [savingPhoto, setSavingPhoto] = useState(false);
+	
 	const [videoFile, setVideoFile] = useState<File | null>(null);
 	const [videoPreviewUrl, setVideoPreviewUrl] = useState<string | null>(null);
-	const [videoError, setVideoError] = useState<string | null>(null);
 	const [savingVideo, setSavingVideo] = useState(false);
+
+	const [generalError, setGeneralError] = useState<string | null>(null);
 
 	const { show } = useToast();
 
 	useEffect(() => {
 		let mounted = true;
-		supabase.auth.getUser().then(({ data }) => {
+		
+		// Function to get and set the uid
+		const setUidFromSession = async () => {
 			if (!mounted) return;
-			setUid(data.user?.id ?? null);
+			const { data, error } = await supabase.auth.getSession();
+			if (!mounted) return;
+			if (error) {
+				console.error("Error getting session:", error);
+				return;
+			}
+			if (data.session?.user?.id) {
+				setUid(data.session.user.id);
+			}
+		};
+		
+		// Get immediately
+		setUidFromSession();
+		
+		// Listen to authentication state changes
+		const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+			if (!mounted) return;
+			if (session?.user?.id) {
+				setUid(session.user.id);
+			}
 		});
+		
 		return () => {
 			mounted = false;
+			subscription.unsubscribe();
 		};
 	}, []);
 
 	const onPickPhoto = useCallback((file?: File | null) => {
-		setError(null);
+		setGeneralError(null);
 		if (!file) {
 			setPhotoFile(null);
 			setPhotoPreview(null);
 			return;
 		}
 		if (!file.type.startsWith("image/")) {
-			setError("Please pick an image file");
+			setGeneralError("Por favor selecciona un archivo de imagen");
 			return;
 		}
 		if (file.size > 10 * 1024 * 1024) {
-			setError("Image too large (max 10MB)");
+			setGeneralError("La imagen es demasiado grande (máx. 10MB)");
 			return;
 		}
 		setPhotoFile(file);
 		setPhotoPreview(URL.createObjectURL(file));
 	}, []);
 
-	const save = useCallback(async () => {
-		setError(null);
+	const onPickVideo = useCallback((file?: File | null) => {
+		setGeneralError(null);
+		if (!file) {
+			setVideoFile(null);
+			setVideoPreviewUrl(null);
+			return;
+		}
+		if (!file.type.startsWith("video/")) {
+			setGeneralError("Por favor selecciona un archivo de video");
+			return;
+		}
+		if (file.size > 200 * 1024 * 1024) {
+			setGeneralError("El video es demasiado grande (máx. 200MB)");
+			return;
+		}
+		setVideoFile(file);
+		setVideoPreviewUrl(URL.createObjectURL(file));
+	}, []);
+
+	const handleContinue = useCallback(async () => {
+		setGeneralError(null);
+		
+		// Validate that photo and video are selected
 		if (!photoFile) {
+			setGeneralError("Por favor, selecciona una foto de perfil antes de continuar.");
 			return;
 		}
-		if (!uid) {
-			setError("No Supabase user id");
+		if (!videoFile) {
+			setGeneralError("Por favor, selecciona un video de presentación antes de continuar.");
 			return;
 		}
-		setSaving(true);
+		
+		// Make sure we have the uid before continuing
+		let currentUid = uid;
+		if (!currentUid) {
+			try {
+				// Try to get from session first
+				const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+				if (!sessionError && sessionData.session?.user?.id) {
+					currentUid = sessionData.session.user.id;
+					setUid(currentUid);
+				} else {
+					// If no session, try getUser
+					const { data, error } = await supabase.auth.getUser();
+					if (error) {
+						console.error("Error getting user:", error);
+						setGeneralError(`Error de autenticación: ${error.message}. Por favor, recarga la página.`);
+						return;
+					}
+					currentUid = data.user?.id ?? null;
+					if (!currentUid) {
+						setGeneralError("Error de autenticación. No se pudo obtener el ID de usuario. Por favor, recarga la página.");
+						return;
+					}
+					setUid(currentUid);
+				}
+			} catch (e: any) {
+				console.error("Exception getting user:", e);
+				setGeneralError(`Error de autenticación: ${e?.message || "Error desconocido"}. Por favor, recarga la página.`);
+				return;
+			}
+		}
+		
+		// Save photo
+		setSavingPhoto(true);
 		try {
-			const path = photoPath(uid);
+			const path = photoPath(currentUid);
 			await uploadImage(photoFile, path);
 
 			const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001") + "/api";
@@ -80,50 +168,23 @@ export default function MediaStep({ accessToken, profile }: Props) {
 				const payload = await res.json().catch(() => ({}));
 				throw new Error(payload?.message || "Failed to save photo");
 			}
-
-			show({ variant: "success", message: "Photo saved" });
-			setPhotoFile(null);
-			setPhotoPreview(null);
 		} catch (e: any) {
-			setError(e?.message || "Upload failed");
-			show({ variant: "error", title: "Photo upload failed", message: normalizeApiError(e) });
+			setGeneralError(`Error al guardar la foto: ${normalizeApiError(e)}`);
+			show({ variant: "error", title: "Error al guardar foto", message: normalizeApiError(e) });
+			setSavingPhoto(false);
+			return;
 		} finally {
-			setSaving(false);
+			setSavingPhoto(false);
 		}
-	}, [accessToken, photoFile, uid, show]);
 
-	const onPickVideo = useCallback((file?: File | null) => {
-		setVideoError(null);
-		if (!file) {
-			setVideoFile(null);
-			setVideoPreviewUrl(null);
-			return;
-		}
-		if (!file.type.startsWith("video/")) {
-			setVideoError("Please pick a video file");
-			return;
-		}
-		if (file.size > 200 * 1024 * 1024) {
-			setVideoError("Video too large (max 200MB)");
-			return;
-		}
-		setVideoFile(file);
-		setVideoPreviewUrl(URL.createObjectURL(file));
-	}, []);
-
-	const saveVideo = useCallback(async () => {
-		if (!videoFile) return;
-		if (!uid) {
-			setVideoError("No Supabase user id");
-			return;
-		}
+		// Save video
 		setSavingVideo(true);
 		try {
-			const vPath = videoPath(uid);
+			const vPath = videoPath(currentUid);
 			await uploadVideo(videoFile, vPath);
 
 			const thumbBlob = await grabVideoFrame(videoFile, 1);
-			const tPath = thumbPath(uid, vPath);
+			const tPath = thumbPath(currentUid, vPath);
 			await uploadThumb(thumbBlob, tPath);
 
 			const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001") + "/api";
@@ -139,105 +200,183 @@ export default function MediaStep({ accessToken, profile }: Props) {
 				const payload = await res.json().catch(() => ({}));
 				throw new Error(payload?.message || "Failed to save video");
 			}
-
-			show({ variant: "success", message: "Video saved" });
-			setVideoFile(null);
-			setVideoPreviewUrl(null);
 		} catch (e: any) {
-			setVideoError(e?.message || "Upload failed");
-			show({ variant: "error", title: "Video upload failed", message: normalizeApiError(e) });
+			setGeneralError(`Error al guardar el video: ${normalizeApiError(e)}`);
+			show({ variant: "error", title: "Error al guardar video", message: normalizeApiError(e) });
+			setSavingVideo(false);
+			return;
 		} finally {
 			setSavingVideo(false);
 		}
-	}, [accessToken, uid, videoFile, show]);
+
+		// Move to next step
+		const next = nextStep(step);
+		router.push(`/professionals/profile-builder?step=${next}`);
+	}, [router, step, photoFile, videoFile, uid, accessToken, show]);
 
 	return (
-		<section className="space-y-4">
-			{error && (
-				<div className="rounded border border-red-300 bg-red-50 p-2 text-sm text-red-700">
-					{error}
-				</div>
-			)}
-
-			<div className="grid gap-2">
-				<label htmlFor="profile-photo" className="text-sm font-medium">
-					Profile photo
-				</label>
-				<div className="flex items-center gap-4">
-					<div className="h-20 w-20 overflow-hidden rounded-full border bg-gray-50">
-						{photoPreview ? (
-							<img src={photoPreview} alt="preview" className="h-full w-full object-cover" />
-						) : profile?.photoUrl ? (
-							<img src={profile.photoUrl} alt="current" className="h-full w-full object-cover" />
-						) : (
-							<div className="flex h-full w-full items-center justify-center text-xs text-gray-400">
-								No photo
-							</div>
-						)}
+		<section className="space-y-16">
+			<div className="space-y-24">
+				{/* Profile photo */}
+				<div className="space-y-4">
+					<div className="flex items-center justify-between">
+						<Label htmlFor="profile-photo" className="text-xl font-medium">
+							Foto de perfil
+						</Label>
 					</div>
-					<input
-						id="profile-photo"
-						type="file"
-						accept="image/*"
-						onChange={(e) => onPickPhoto(e.target.files?.[0] || null)}
-					/>
+					
+
+					<div className="flex flex-col gap-6 md:flex-row justify-center w-full">
+						<div className="relative h-32 w-32 overflow-hidden rounded-full border-2 border-border bg-muted">
+							{photoPreview ? (
+								<img src={photoPreview} alt="Vista previa" className="h-full w-full object-cover" />
+							) : profile?.photoUrl ? (
+								<img src={profile.photoUrl} alt="Foto actual" className="h-full w-full object-cover" />
+							) : (
+								<div className="flex h-full w-full flex-col items-center justify-center gap-2 text-xs text-muted-foreground">
+									<ImageIcon className="h-6 w-6" />
+									<span>Sin foto</span>
+								</div>
+							)}
+						</div>
+						
+						<div className="flex flex-col gap-4">
+							<div className="space-y-2">
+								<label htmlFor="profile-photo" className="cursor-pointer block">
+									<input
+										id="profile-photo"
+										type="file"
+										accept="image/*"
+										onChange={(event) => onPickPhoto(event.target.files?.[0] || null)}
+										className="hidden"
+										disabled={savingPhoto}
+									/>
+									<Button
+										type="button"
+										variant="outline"
+										className="w-full sm:w-auto"
+										disabled={savingPhoto}
+										onClick={(e) => {
+											e.preventDefault();
+											document.getElementById("profile-photo")?.click();
+										}}
+									>
+										<Upload className="mr-2 h-4 w-4" />
+										{photoFile ? "Cambiar imagen" : "Seleccionar imagen"}
+									</Button>
+								</label>
+								{photoFile && (
+									<p className="flex items-center gap-2 text-sm text-muted-foreground">
+										<FileText className="h-4 w-4" />
+										{photoFile.name} ({(photoFile.size / 1024 / 1024).toFixed(2)} MB)
+									</p>
+								)}
+								{!photoFile && (
+									<p className="text-sm text-muted-foreground">
+										Selecciona una imagen (máx. 10MB)
+									</p>
+								)}
+							</div>
+							
+						</div>
+					</div>
+				</div>
+
+
+				{/* Introduction video */}
+				<div className="space-y-4">
+					<div className="flex items-center justify-between">
+						<Label htmlFor="intro-video" className="text-xl font-medium">
+							Video de presentación
+						</Label>
+					</div>
+					
+
+					<div className="flex flex-col lg:flex-row justify-center w-full gap-4">
+						<div className="aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-border bg-muted/20">
+							{videoPreviewUrl ? (
+								<video className="h-full w-full" controls src={videoPreviewUrl} />
+							) : profile?.introVideoUrl ? (
+								<video
+									className="h-full w-full"
+									controls
+									src={profile.introVideoUrl}
+									poster={profile.videoThumbUrl ?? undefined}
+								/>
+							) : (
+								<div className="flex h-full w-full flex-col items-center justify-center gap-3 text-sm text-muted-foreground">
+									<Video className="h-12 w-12" />
+									<span>Sin video seleccionado</span>
+								</div>
+							)}
+						</div>
+						
+						<div className="space-y-2">
+							<label htmlFor="intro-video" className="cursor-pointer block">
+								<input
+									id="intro-video"
+									type="file"
+									accept="video/*"
+									onChange={(event) => onPickVideo(event.target.files?.[0] || null)}
+									className="hidden"
+									disabled={savingVideo}
+								/>
+								<Button
+									type="button"
+									variant="outline"
+									className="w-full sm:w-auto"
+									disabled={savingVideo}
+									onClick={(e) => {
+										e.preventDefault();
+										document.getElementById("intro-video")?.click();
+									}}
+								>
+									<Upload className="mr-2 h-4 w-4" />
+									{videoFile ? "Cambiar video" : "Seleccionar video"}
+								</Button>
+							</label>
+							{videoFile && (
+								<p className="flex items-center gap-2 text-sm text-muted-foreground">
+									<FileText className="h-4 w-4" />
+									{videoFile.name} ({(videoFile.size / 1024 / 1024).toFixed(2)} MB)
+								</p>
+							)}
+							{!videoFile && (
+								<p className="text-sm text-muted-foreground">
+									Selecciona un video (máx. 200MB)
+								</p>
+							)}
+						</div>
+
+					</div>
 				</div>
 			</div>
 
-			<div className="grid gap-2">
-				<label htmlFor="intro-vide" className="text-sm font-medium">
-					Intro video
-				</label>
-				{videoError && (
-					<div className="rounded border border-red-300 bg-red-50 p-2 text-sm text-red-700">
-						{videoError}
+			<div className="space-y-4">
+				{generalError && (
+					<div className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3 text-sm text-destructive">
+						{generalError}
 					</div>
 				)}
-				<div className="space-y-3">
-					<div className="aspect-video w-full overflow-hidden rounded-lg border bg-black/5">
-						{videoPreviewUrl ? (
-							<video className="h-full w-full" controls src={videoPreviewUrl} />
-						) : profile?.introVideoUrl ? (
-							<video
-								className="h-full w-full"
-								controls
-								src={profile.introVideoUrl}
-								poster={profile.videoThumbUrl ?? undefined}
-							/>
+				
+				<div className="flex justify-end">
+					<Button
+						type="button"
+						onClick={handleContinue}
+						disabled={savingPhoto || savingVideo}
+						size="lg"
+						className="w-full sm:w-auto"
+					>
+						{savingPhoto || savingVideo ? (
+							<>Guardando archivos…</>
 						) : (
-							<div className="flex h-full w-full items-center justify-center text-xs text-gray-500">
-								No video selected
-							</div>
+							<>
+								Guardar y continuar
+								<ArrowRight className="ml-2 h-4 w-4" />
+							</>
 						)}
-					</div>
-					<div className="flex items-center gap-3">
-						<input
-							id="intro-video"
-							type="file"
-							accept="video/*"
-							onChange={(e) => onPickVideo(e.target.files?.[0] || null)}
-						/>
-					</div>
+					</Button>
 				</div>
-			</div>
-
-			<div className="flex justify-end gap-2">
-				<button
-					type="button"
-					onClick={save}
-					disabled={saving || !photoFile}
-					className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
-				>
-					{saving ? "Saving…" : "Save photo"}
-				</button>
-				<button
-					type="button"
-					onClick={saveVideo}
-					disabled={savingVideo || !saveVideo}
-					className="rounded bg-black px-4 py-2 text-white disabled:opacity-60"
-				>
-					{saving ? "Saving…" : "Save video"}
-				</button>
 			</div>
 		</section>
 	);
