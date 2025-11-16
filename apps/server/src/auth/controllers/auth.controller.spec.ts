@@ -179,7 +179,7 @@ describe("AuthController", () => {
 			const mockUser: Pick<User, "id" | "email" | "name" | "role"> & {
 				professionalProfile: Pick<
 					ProfessionalProfile,
-					"id" | "status" | "publicSlug" | "photoUrl" | "introVideoUrl"
+					"id" | "status" | "publicSlug" | "displayName" | "photoUrl" | "introVideoUrl"
 				> & {
 					cuisines: Array<{
 						professionalProfileId: string;
@@ -214,6 +214,7 @@ describe("AuthController", () => {
 					id: "profile123",
 					status: "PUBLISHED" as ProfileStatus,
 					publicSlug: "test-chef",
+					displayName: "Test Chef",
 					photoUrl: "http://example.com/photo.jpg",
 					introVideoUrl: "http://example.com/video.mp4",
 					cuisines: [
@@ -308,7 +309,7 @@ describe("AuthController", () => {
 			const mockUser: Pick<User, "id" | "email" | "name" | "role"> & {
 				professionalProfile: Pick<
 					ProfessionalProfile,
-					"id" | "status" | "publicSlug" | "photoUrl" | "introVideoUrl"
+					"id" | "status" | "publicSlug" | "displayName" | "photoUrl" | "introVideoUrl"
 				> & {
 					cuisines: Array<{
 						professionalProfileId: string;
@@ -404,7 +405,7 @@ describe("AuthController", () => {
 				cuisines: true,
 				menu: false,
 				availability: true,
-				percent: 60,
+				percent: 50,
 			});
 		});
 
@@ -412,7 +413,7 @@ describe("AuthController", () => {
 			const mockUser: Pick<User, "id" | "email" | "name" | "role"> & {
 				professionalProfile: Pick<
 					ProfessionalProfile,
-					"id" | "status" | "publicSlug" | "photoUrl" | "introVideoUrl"
+					"id" | "status" | "publicSlug" | "displayName" | "photoUrl" | "introVideoUrl"
 				> & {
 					cuisines: Array<{
 						professionalProfileId: string;

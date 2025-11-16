@@ -1,7 +1,7 @@
-import { createSupabaseServer } from "./supabase/server";
+import { createSupabaseServerReadOnly } from "./supabase/server";
 
 export async function requireSession() {
-	const supabase = await createSupabaseServer();
+	const supabase = await createSupabaseServerReadOnly();
 	const { data } = await supabase.auth.getSession();
 	const session = data.session;
 	if (!session) return { session: null, accessToken: null, supabase };

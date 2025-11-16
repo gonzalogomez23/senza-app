@@ -7,6 +7,7 @@ export type ApiErrorShape = {
 export function normalizeApiError(e: unknown): string {
 	if (e instanceof Error) return e.message;
 	if (typeof e === "string") return e;
+	if (e === null || e === undefined) return "Unexpected error";
 	try {
 		const obj = e as ApiErrorShape;
 		if (obj?.error?.message) return obj.error.message;

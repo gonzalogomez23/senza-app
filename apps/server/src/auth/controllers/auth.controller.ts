@@ -54,6 +54,7 @@ export class AuthController {
 		if (!me) return { user: null, profile: null, checklist: null };
 
 		const profile = me.professionalProfile;
+		const hasProfile = Boolean(profile?.displayName && profile?.publicSlug);
 		const hasPhoto = Boolean(profile?.photoUrl);
 		const hasVideo = Boolean(profile?.introVideoUrl);
 		const hasCuisine = (profile?.cuisines?.length ?? 0) > 0;
@@ -61,12 +62,13 @@ export class AuthController {
 		const hasAvailability = (profile?.availability?.length ?? 0) > 0;
 
 		const percent = Math.round(
-			((Number(hasPhoto) +
+			((Number(hasProfile) +
+				Number(hasPhoto) +
 				Number(hasVideo) +
 				Number(hasCuisine) +
 				Number(hasMenu) +
 				Number(hasAvailability)) /
-				5) *
+				6) *
 				100,
 		);
 

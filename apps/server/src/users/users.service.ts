@@ -1,9 +1,11 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service";
 import { $Enums } from "@prisma/client";
 
 @Injectable()
 export class UsersService {
+	private readonly logger = new Logger(UsersService.name);
+
 	constructor(private prisma: PrismaService) {}
 
 	async upsertFromSupabase(payload: {
@@ -14,19 +16,51 @@ export class UsersService {
 	}) {
 		const { supabaseUid, email, name, defaultRole = $Enums.Role.PROFESSIONAL } = payload;
 
-		const user = await this.prisma.user.upsert({
-			where: { supabaseUid },
-			update: { email, name: name ?? undefined },
-			create: { supabaseUid, email, name: name ?? undefined, role: defaultRole },
-		});
+		try {
+			// Primero intentar encontrar por supabaseUid
+			let user = await this.prisma.user.findUnique({
+				where: { supabaseUid },
+			});
 
-		await this.prisma.professionalProfile.upsert({
-			where: { userId: user.id },
-			update: {},
-			create: { userId: user.id, status: $Enums.ProfileStatus.DRAFT },
-		});
+			if (user) {
+				// Si existe, actualizar
+				user = await this.prisma.user.update({
+					where: { supabaseUid },
+					data: { email, name: name ?? undefined },
+				});
+			} else {
+				// Si no existe, buscar por email
+				const existingUser = await this.prisma.user.findUnique({
+					where: { email },
+				});
 
-		return user;
+				if (existingUser) {
+					// Si existe por email pero con diferente supabaseUid, actualizar el supabaseUid
+					user = await this.prisma.user.update({
+						where: { email },
+						data: { supabaseUid, name: name ?? undefined },
+					});
+				} else {
+					// Si no existe, crear nuevo
+					user = await this.prisma.user.create({
+						data: { supabaseUid, email, name: name ?? undefined, role: defaultRole },
+					});
+				}
+			}
+
+			await this.prisma.professionalProfile.upsert({
+				where: { userId: user.id },
+				update: {},
+				create: { userId: user.id, status: $Enums.ProfileStatus.DRAFT },
+			});
+
+			return user;
+		} catch (error) {
+			const errorMessage = error instanceof Error ? error.message : String(error);
+			const errorStack = error instanceof Error ? error.stack : undefined;
+			this.logger.error(`Error in upsertFromSupabase: ${errorMessage}`, errorStack);
+			throw error;
+		}
 	}
 
 	async getMeBySupabaseUid(supabaseUid: string) {
