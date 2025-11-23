@@ -8,6 +8,7 @@ import { cn } from "@ui/lib/utils";
 import { nextStep, toStepNumber } from "../_utils/steps";
 import { useToast } from "@client/components/ToastProvider";
 import { normalizeApiError } from "@client/lib/apiError";
+import { SquareCheckBig, X } from "lucide-react";
 
 type Cuisine = { slug: string; label: string };
 
@@ -127,20 +128,22 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 				<div className="flex flex-wrap gap-2">
 					<Button
 						type="button"
-						variant="ghost"
+						variant="outline"
 						onClick={selectAll}
 						disabled={loading || all.length === 0}
 						className="px-4"
 					>
 						Seleccionar todas
+						<SquareCheckBig className="w-4 h-4" strokeWidth={2.5} />
 					</Button>
-					<Button type="button" variant="ghost" onClick={clearAll} disabled={loading} className="px-4">
+					<Button type="button" variant="outline" onClick={clearAll} disabled={loading} className="px-4">
 						Limpiar
+						<X className="w-4 h-4" strokeWidth={2.5} />
 					</Button>
 				</div>
 			</div>
 
-			<div className="grid grid-cols-2 gap-2 md:grid-cols-3">
+			<div className="flex flex-wrap gap-2">
 				{loading && <div className="col-span-full text-sm text-muted-foreground">Cargando…</div>}
 				{!loading &&
 					all.map((cuisine) => {
@@ -149,15 +152,21 @@ export default function CuisinesStep({ accessToken, profile }: Props) {
 							<Button
 								key={cuisine.slug}
 								type="button"
-								variant={active ? "default" : "outline"}
+								variant={active ? "default" : "ghost"}
 								className={cn(
-									"w-full justify-center rounded-full px-4 py-2 text-sm",
-									active ? "shadow-sm" : "border-muted-foreground/30 text-primary hover:bg-primary/10 hover:text-primary",
+									"text-sm relative rounded-lg overflow-hidden transition-all duration-200 ease-in-out border",
+									active ? "bg-primary text-primary border-transparent" : "border-border"
 								)}
 								onClick={() => toggle(cuisine.slug)}
 								aria-pressed={active}
 							>
-								{cuisine.label}
+								<div
+									className={cn(
+										"absolute inset-0 border border-primary bg-white rounded-lg rounded-tl-2xl rounded-br-2xl z-[1] transition-all duration-200 ease-in-out",
+										active ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
+									)}
+								/>
+								<span className="relative z-[2] transition-colors duration-200">{cuisine.label}</span>
 							</Button>
 						);
 					})}

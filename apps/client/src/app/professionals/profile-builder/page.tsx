@@ -27,41 +27,47 @@ export default async function ProfileBuilderPage({ searchParams }: Props) {
 	const nextPendingStep = getNextPendingStep(checklist, profile);
 	const requestedStep = toStepNumber(searchParams?.step);
 
+	// TEMPORALMENTE DESACTIVADO PARA DESARROLLO: Permitir acceso manual a cualquier paso
 	// Only allow access to the next pending step
 	// If trying to access another step, redirect to the next pending step
-	if (requestedStep !== nextPendingStep) {
-		redirect(`/professionals/profile-builder?step=${nextPendingStep}`);
-	}
+	// if (requestedStep !== nextPendingStep) {
+	// 	redirect(`/professionals/profile-builder?step=${nextPendingStep}`);
+	// }
 
-	const step = nextPendingStep;
+	// Usar el step solicitado directamente (o el siguiente pendiente si no se especifica)
+	const step = requestedStep !== null ? requestedStep : nextPendingStep;
 
 	return (
-		<main className="flex min-h-screen w-full items-start justify-center py-6 px-4">
+		<main className="flex min-h-screen w-full items-start justify-center pb-6 lg:py-6 px-4">
 			<div className="flex w-full max-w-5xl flex-col gap-10">
-				<div className="space-y-3">
-					<h1 className="font-medium text-4xl">Construye tu perfil</h1>
-					<p className="text-base text-muted-foreground">
-						Completa cada paso para que podamos presentar tu propuesta con el mejor aspecto posible.
-					</p>
-				</div>
-				<div className="shadow-soft-filter">
-					<div className="px-4">
-						<Stepper />
+				<div className="w-full border-none bg-white shadow-soft text-left rounded-3xl space-y-8 p-4 md:p-8">
+					<div 
+						className="space-y-4 lg:space-y-6 p-6 lg:p-8 border border-border rounded-2xl bg-cover bg-center"
+						style={{
+							backgroundImage: 'linear-gradient(to right, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0)), url(/bg-profile-builder.svg)'
+						}}
+					>
+						<h1 className="font-medium text-3xl lg:text-4xl">Construye <span className="text-primary text-nowrap">tu perfil</span></h1>
+						<p className="text-base">
+							Completa cada paso para que podamos presentar tu propuesta con el mejor aspecto posible.
+						</p>
 					</div>
-					<div className="w-full border-none bg-white text-left rounded-xl py-8 px-4 lg:px-8 -mt-px">
-						<div className="border-b border-border pb-4">
-							<div className="text-3xl font-semibold text-foreground">
-								{PROFILE_STEPS[step]}
+					<Stepper />
+					{step !== PROFILE_STEPS.length - 1 &&
+					(<div className="flex gap-2">
+							<div className="text-3xl font-medium text-foreground">
+								{`${step + 1}.`} {PROFILE_STEPS[step]}
 							</div>
+							<div className="border-b border-primary flex-grow"></div>
 						</div>
-						<div className="pt-6">
-							{step === 0 && <ProfileMetaStep accessToken={accessToken} me={me} profile={profile} />}
-							{step === 1 && <MediaStep accessToken={accessToken} profile={profile} />}
-							{step === 2 && <CuisinesStep accessToken={accessToken} profile={profile} />}
-							{step === 3 && <MenusStep accessToken={accessToken} profile={profile} />}
-							{step === 4 && <AvailabilityStep accessToken={accessToken} profile={profile} />}
-							{step === 5 && <ReviewStep accessToken={accessToken} profile={profile} />}
-						</div>
+					)}
+					<div className="">
+						{step === 0 && <ProfileMetaStep accessToken={accessToken} me={me} profile={profile} />}
+						{step === 1 && <MediaStep accessToken={accessToken} profile={profile} />}
+						{step === 2 && <CuisinesStep accessToken={accessToken} profile={profile} />}
+						{step === 3 && <MenusStep accessToken={accessToken} profile={profile} />}
+						{step === 4 && <AvailabilityStep accessToken={accessToken} profile={profile} />}
+						{step === 5 && <ReviewStep accessToken={accessToken} profile={profile} />}
 					</div>
 				</div>
 			</div>

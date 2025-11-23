@@ -234,9 +234,9 @@ export default function MenusStep({ accessToken }: Props) {
 				</div>
 			)}
 
-			<div className="rounded-2xl border border-border/60 bg-white/80 p-6 shadow-xs">
+			<div className="rounded-2xl border border-border px-4 py-6 lg:p-6">
 				<div className="space-y-1 text-left">
-					<h3 className="text-lg font-semibold text-foreground">Crea un menú</h3>
+					<h3 className="text-lg font-medium text-foreground">Crea un menú</h3>
 					<p className="text-sm text-muted-foreground">
 						Describe una propuesta atractiva para tus comensales. Podrás editarla en cualquier momento.
 					</p>

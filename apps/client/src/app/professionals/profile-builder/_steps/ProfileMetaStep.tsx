@@ -164,14 +164,14 @@ export default function ProfileMetaStep({ accessToken, me, profile, apiBase }: P
 	}, [API, accessToken, form, profile?.publicSlug, router, step, show]);
 
 	return (
-		<section className="space-y-6">
+		<section className="flex flex-col items-stretch sm:items-center justify-center lg:grid gap-8 lg:grid-cols-2">
 			{errors.form && (
-				<div className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3 text-sm text-destructive">
+				<div className="rounded-xl border border-destructive/20 bg-destructive/10 px-5 py-3 text-sm text-destructive col-span-1 lg:col-span-2">
 					{errors.form}
 				</div>
 			)}
 
-			<div className="space-y-2 text-left">
+			<div className="space-y-2 text-left col-span-1 w-fit">
 				<Label htmlFor="display-name">Nombre público</Label>
 				<Input
 					id="display-name"
@@ -183,11 +183,12 @@ export default function ProfileMetaStep({ accessToken, me, profile, apiBase }: P
 				{errors.displayName && <p className="text-sm text-destructive">{errors.displayName}</p>}
 			</div>
 
-			<div className="space-y-2 text-left">
+			<div className="space-y-2 text-left col-span-1 lg:row-span-2">
 				<Label htmlFor="bio">Biografía</Label>
 				<Textarea
 					id="bio"
-					rows={4}
+					rows={8}
+					className="min-h-36"
 					placeholder="Cuéntanos tu experiencia y estilo culinario."
 					value={form.bio}
 					onChange={(event) => setField("bio", event.target.value)}
@@ -196,18 +197,18 @@ export default function ProfileMetaStep({ accessToken, me, profile, apiBase }: P
 				{errors.bio && <p className="text-sm text-destructive">{errors.bio}</p>}
 			</div>
 
-			<div className="space-y-2 text-left">
+			<div className="space-y-2 text-left col-span-1">
 				<Label htmlFor="public-slug">Slug público</Label>
-				<div className="flex flex-col gap-3 md:flex-row md:items-center">
-					<Input
-						id="public-slug"
-						className="md:flex-1"
-						placeholder="chef-alejandro"
-						value={form.slug}
-						onChange={(event) => setField("slug", kebab(event.target.value))}
-						onBlur={checkSlug}
-						aria-invalid={Boolean(errors.slug)}
-					/>
+				<Input
+					id="public-slug"
+					className="w-full"
+					placeholder="chef-alejandro"
+					value={form.slug}
+					onChange={(event) => setField("slug", kebab(event.target.value))}
+					onBlur={checkSlug}
+					aria-invalid={Boolean(errors.slug)}
+				/>
+				<div className="flex justify-end">
 					<Button type="button" onClick={checkSlug} disabled={!form.slug || checking} variant="outline">
 						{checking ? "Comprobando…" : "Comprobar"}
 					</Button>
@@ -221,8 +222,13 @@ export default function ProfileMetaStep({ accessToken, me, profile, apiBase }: P
 				)}
 			</div>
 
-			<div className="flex justify-end">
-				<Button type="button" onClick={onSave} disabled={saving}>
+			<div className="w-full flex justify-end col-span-1 lg:col-span-2 pt-4">
+				<Button
+					type="button"
+					onClick={onSave}
+					disabled={saving}
+					className="w-full sm:w-auto"
+				>
 					{saving ? "Guardando…" : "Guardar y continuar"}
 				</Button>
 			</div>

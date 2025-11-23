@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@ui/components";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { nextStep, toStepNumber } from "../_utils/steps";
 import { AvailabilityCalendar } from "@client/components/AvailabilityCalendar";
@@ -146,10 +147,10 @@ export default function AvailabilityStep({ accessToken }: Props) {
 				</div>
 			)}
 
-			<div className="rounded-2xl border border-border/60 bg-white/80 p-6 shadow-xs">
-				<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-					<Button type="button" variant="outline" onClick={prevMonth} className="w-full sm:w-auto">
-						&larr; Mes anterior
+			<div className="rounded-2xl border border-border p-6">
+				<div className="flex items-center justify-center gap-4">
+					<Button type="button" variant="outline" onClick={prevMonth} className="w-auto p-2">
+						<ChevronLeft className="h-4 w-4" />
 					</Button>
 					<div className="text-center text-sm font-medium capitalize text-foreground sm:text-base">
 						{new Date(Date.UTC(year, month, 1)).toLocaleString(undefined, {
@@ -158,8 +159,8 @@ export default function AvailabilityStep({ accessToken }: Props) {
 							timeZone: "UTC",
 						})}
 					</div>
-					<Button type="button" variant="outline" onClick={nextMonth} className="w-full sm:w-auto">
-						Mes siguiente &rarr;
+					<Button type="button" variant="outline" onClick={nextMonth} className="w-auto p-2">
+						<ChevronRight className="h-4 w-4" />
 					</Button>
 				</div>
 				<div className="mt-6">

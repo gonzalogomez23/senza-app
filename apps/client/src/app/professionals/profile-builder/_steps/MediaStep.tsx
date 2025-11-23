@@ -216,7 +216,7 @@ export default function MediaStep({ accessToken, profile }: Props) {
 
 	return (
 		<section className="space-y-16">
-			<div className="space-y-24">
+			<div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
 				{/* Profile photo */}
 				<div className="space-y-4">
 					<div className="flex items-center justify-between">
@@ -225,8 +225,7 @@ export default function MediaStep({ accessToken, profile }: Props) {
 						</Label>
 					</div>
 					
-
-					<div className="flex flex-col gap-6 md:flex-row justify-center w-full">
+					<div className="flex flex-col items-center gap-6">
 						<div className="relative h-32 w-32 overflow-hidden rounded-full border-2 border-border bg-muted">
 							{photoPreview ? (
 								<img src={photoPreview} alt="Vista previa" className="h-full w-full object-cover" />
@@ -240,8 +239,8 @@ export default function MediaStep({ accessToken, profile }: Props) {
 							)}
 						</div>
 						
-						<div className="flex flex-col gap-4">
-							<div className="space-y-2">
+						<div className="flex flex-col items-center gap-4 w-full">
+							<div className="space-y-2 w-full">
 								<label htmlFor="profile-photo" className="cursor-pointer block">
 									<input
 										id="profile-photo"
@@ -251,37 +250,36 @@ export default function MediaStep({ accessToken, profile }: Props) {
 										className="hidden"
 										disabled={savingPhoto}
 									/>
-									<Button
-										type="button"
-										variant="outline"
-										className="w-full sm:w-auto"
-										disabled={savingPhoto}
-										onClick={(e) => {
-											e.preventDefault();
-											document.getElementById("profile-photo")?.click();
-										}}
-									>
-										<Upload className="mr-2 h-4 w-4" />
-										{photoFile ? "Cambiar imagen" : "Seleccionar imagen"}
-									</Button>
+									<div className="flex justify-center">
+										<Button
+											type="button"
+											variant="outline"
+											disabled={savingPhoto}
+											onClick={(e) => {
+												e.preventDefault();
+												document.getElementById("profile-photo")?.click();
+											}}
+										>
+											<Upload className="mr-2 h-4 w-4" />
+											{photoFile ? "Cambiar imagen" : "Seleccionar imagen"}
+										</Button>
+									</div>
 								</label>
 								{photoFile && (
-									<p className="flex items-center gap-2 text-sm text-muted-foreground">
+									<p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
 										<FileText className="h-4 w-4" />
 										{photoFile.name} ({(photoFile.size / 1024 / 1024).toFixed(2)} MB)
 									</p>
 								)}
 								{!photoFile && (
-									<p className="text-sm text-muted-foreground">
+									<p className="text-sm text-muted-foreground text-center">
 										Selecciona una imagen (máx. 10MB)
 									</p>
 								)}
 							</div>
-							
 						</div>
 					</div>
 				</div>
-
 
 				{/* Introduction video */}
 				<div className="space-y-4">
@@ -291,9 +289,8 @@ export default function MediaStep({ accessToken, profile }: Props) {
 						</Label>
 					</div>
 					
-
-					<div className="flex flex-col lg:flex-row justify-center w-full gap-4">
-						<div className="aspect-video w-full max-w-lg overflow-hidden rounded-xl border border-border bg-muted/20">
+					<div className="flex flex-col items-center gap-6">
+						<div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-muted/20">
 							{videoPreviewUrl ? (
 								<video className="h-full w-full" controls src={videoPreviewUrl} />
 							) : profile?.introVideoUrl ? (
@@ -311,43 +308,45 @@ export default function MediaStep({ accessToken, profile }: Props) {
 							)}
 						</div>
 						
-						<div className="space-y-2">
-							<label htmlFor="intro-video" className="cursor-pointer block">
-								<input
-									id="intro-video"
-									type="file"
-									accept="video/*"
-									onChange={(event) => onPickVideo(event.target.files?.[0] || null)}
-									className="hidden"
-									disabled={savingVideo}
-								/>
-								<Button
-									type="button"
-									variant="outline"
-									className="w-full sm:w-auto"
-									disabled={savingVideo}
-									onClick={(e) => {
-										e.preventDefault();
-										document.getElementById("intro-video")?.click();
-									}}
-								>
-									<Upload className="mr-2 h-4 w-4" />
-									{videoFile ? "Cambiar video" : "Seleccionar video"}
-								</Button>
-							</label>
-							{videoFile && (
-								<p className="flex items-center gap-2 text-sm text-muted-foreground">
-									<FileText className="h-4 w-4" />
-									{videoFile.name} ({(videoFile.size / 1024 / 1024).toFixed(2)} MB)
-								</p>
-							)}
-							{!videoFile && (
-								<p className="text-sm text-muted-foreground">
-									Selecciona un video (máx. 200MB)
-								</p>
-							)}
+						<div className="flex flex-col items-center gap-4 w-full">
+							<div className="space-y-2 w-full">
+								<label htmlFor="intro-video" className="cursor-pointer block">
+									<input
+										id="intro-video"
+										type="file"
+										accept="video/*"
+										onChange={(event) => onPickVideo(event.target.files?.[0] || null)}
+										className="hidden"
+										disabled={savingVideo}
+									/>
+									<div className="flex justify-center">
+										<Button
+											type="button"
+											variant="outline"
+											disabled={savingVideo}
+											onClick={(e) => {
+												e.preventDefault();
+												document.getElementById("intro-video")?.click();
+											}}
+										>
+											<Upload className="mr-2 h-4 w-4" />
+											{videoFile ? "Cambiar video" : "Seleccionar video"}
+										</Button>
+									</div>
+								</label>
+								{videoFile && (
+									<p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+										<FileText className="h-4 w-4" />
+										{videoFile.name} ({(videoFile.size / 1024 / 1024).toFixed(2)} MB)
+									</p>
+								)}
+								{!videoFile && (
+									<p className="text-sm text-muted-foreground text-center">
+										Selecciona un video (máx. 200MB)
+									</p>
+								)}
+							</div>
 						</div>
-
 					</div>
 				</div>
 			</div>
@@ -372,7 +371,6 @@ export default function MediaStep({ accessToken, profile }: Props) {
 						) : (
 							<>
 								Guardar y continuar
-								<ArrowRight className="ml-2 h-4 w-4" />
 							</>
 						)}
 					</Button>

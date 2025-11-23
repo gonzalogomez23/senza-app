@@ -3,12 +3,12 @@
 	--font-sans: var(--font-lexend);
 	--font-serif: var(--font-allura);
 	--font-handwritten: var(--font-caveat);
-	--color-background: #fffcfa;
+	--color-background: #F7F9FB;
 	--color-foreground: #171717;
 	--color-primary: #741A28;
 	--color-secondary: #3B1111;
-	--color-accent: #EBEAED;
-	--color-border: #D2D2D2;
+	--color-accent: #F0F5FA;
+	--color-border: #D4D4D4;
 	--color-primary-foreground: hsl(210 40% 98%);
 	--color-secondary-foreground: hsl(222.2 47.4% 11.2%);
 	--color-muted: hsl(210 40% 96.1%);

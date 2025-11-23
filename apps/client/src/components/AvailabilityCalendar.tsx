@@ -13,13 +13,13 @@ export function AvailabilityCalendar({
 	selected: Set<string>;
 	onToggle: (iso: string) => void;
 }) {
-	const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+	const weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
 	const cells = useMemo(() => {
 		const first = new Date(Date.UTC(year, month, 1));
 		const last = new Date(Date.UTC(year, month + 1, 0));
 
-		const firstDow = first.getUTCDay();
+		const firstDow = (first.getUTCDay() + 6) % 7;
 		const daysInMonth = last.getUTCDate();
 
 		const leads = Array(firstDow).fill(null);
@@ -59,8 +59,8 @@ export function AvailabilityCalendar({
 							type="button"
 							key={iso}
 							onClick={() => onToggle(iso)}
-							className={`aspect-square rounded border text-sm transition
-                ${on ? "bg-black text-white" : "bg-white hover:bg-muted"}
+							className={`aspect-square rounded lg:rounded-xl border border-border text-sm md:text-lg transition cursor-pointer
+                ${on ? "bg-primary text-primary-foreground" : "bg-white hover:bg-accent"}
               `}
 							aria-pressed={on}
 							title={iso}
